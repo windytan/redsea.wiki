@@ -1,1 +1,1 @@
-Welcome to the redsea wiki!
+redsea is a decoder for FM-RDS utilizing rtl_fm.
