@@ -1,0 +1,22 @@
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
+| `bler`               | integer       | Block error rate, or the percentage of blocks that had errors before error correction. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
+| `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
+| `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC. |
+| `clock_time`         | string        | Date and time at the transmitter, in RFC 3339 format (YYYY-MM-DDThh:mm:ss+zz:zz) |
+| `country`            | string        | ISO 3166-1 country code for this program. |
+| `group`              | string        | Group type for this group. |
+| `has_linkage`        | boolean       | |
+| `in_house_data`      | array of integers | The contents of these bits are defined by the operator. |
+| `is_music`           | boolean       | Music/Speech flag; true if music is currently playing. |
+| `language`           | string        | Language of this program, in English. |
+| `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed every 0A group. |
+| `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed on every 2A group. |
+| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
+| `prog_type`          | string        | Type of programming running at the moment on this station. |
+| `ps`                 | string        | Program Service name; a 8-character identifier for this station. |
+| `rx_time`            | string        | Time at decoder, when `--timestamp` is specified. |
+| `radiotext`          | string        | A RadioText message of up to 64 characters. |
+| `ta`                 | boolean       | Traffic Announcement flag - if this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
+| `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
