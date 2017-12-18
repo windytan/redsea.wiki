@@ -35,6 +35,17 @@ These will be under the `open_data_app` object.
 
 ## RadioText Plus
 
+RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of RadioText, like artist names and song titles.
+
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `oda_group`      | string | The group type that carries this Open Data Application. |
+| `item_running`      | boolean | True if the item this RT+ is referring to is currently running. |
+| `item_toggle`      | integer | Alternates between 0 and 1 to indicate that the item changed. |
+| `tags`      | array of objects | One or more substrings tagged with content-types (see below). |
+
+`tags` is an array of objects like so:
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `content-type`      | string | One of many available RT+ content-types for this substring, such as `programme.homepage`, `item.composer` or `info.news`. |
+| `data`      | string | RadioText content tagged with the content-type. |
