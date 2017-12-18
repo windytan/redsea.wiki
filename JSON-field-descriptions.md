@@ -1,3 +1,5 @@
+## Basic info
+
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
@@ -8,7 +10,7 @@
 | `country`            | string        | ISO 3166-1 country code for this program. |
 | `group`              | string        | Group type for this group. |
 | `has_linkage`        | boolean       | |
-| `in_house_data`      | array of integers | The contents of these bits are defined by the operator. |
+| `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/Speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed every 0A group. |
