@@ -22,3 +22,19 @@
 | `radiotext`          | string        | A RadioText message of up to 64 characters. |
 | `ta`                 | boolean       | Traffic Announcement flag - if this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
+
+## ODA info
+
+These will be under the `open_data_app` object.
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `oda_group`      | string | The group type that carries this Open Data Application. |
+| `app_name`      | string | A human-readable name for this Open Data Application. |
+| `message`      | array of uint16_t | Application-specific data. |
+
+## RadioText Plus
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `oda_group`      | string | The group type that carries this Open Data Application. |
