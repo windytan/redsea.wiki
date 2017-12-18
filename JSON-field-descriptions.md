@@ -47,5 +47,5 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `content-type`      | string | One of many available RT+ content-types for this substring, such as `programme.homepage`, `item.composer` or `info.news`. |
+| `content-type`      | string | One of many available RT+ content-types for this substring, such as `programme.homepage`, `item.composer`, or `info.news`. |
 | `data`      | string | RadioText content tagged with the content-type. |
