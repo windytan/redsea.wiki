@@ -58,7 +58,7 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 |:------------------ |:------------- |:----- |
 | `activity_time`    | integer | (TMC enchanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
 | `delay_time`       | integer | (TMC enchanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
-| `encryption_id`    | boolean | Encryption ID, when the service is encrypted. |
+| `encryption_id`    | integer | Encryption ID, when the service is encrypted. |
 | `gap`              | integer | Number of groups between successive 8A groups; for battery saving purposes. |
 | `is_encrypted`     | boolean | Location information of messages is encrypted. |
 | `is_on_alt_freq`   | boolean | Alternative frequencies carry TMC. |
