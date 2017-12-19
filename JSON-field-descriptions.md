@@ -49,3 +49,19 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 |:------------------ |:------------- |:----- |
 | `content-type`      | string | One of many available RT+ content-types for this substring, such as `programme.homepage`, `item.composer`, or `info.news`. |
 | `data`      | string | RadioText content tagged with the content-type. |
+
+## TMC
+
+### `system_info`
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `activity_time`    | integer | (TMC enchanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
+| `delay_time`       | integer | (TMC enchanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
+| `encryption_id`    | boolean | Encryption ID, when the service is encrypted. |
+| `gap`              | integer | Number of groups between successive 8A groups; for battery saving purposes. |
+| `is_encrypted`     | boolean | Location information of messages is encrypted. |
+| `is_on_alt_freq`   | boolean | Alternative frequencies carry TMC. |
+| `scope`            | array of string | One or more of inter-road, national, regional, urban. |
+| `service_id`       | integer | Identifies this TMC service. |
+| `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
