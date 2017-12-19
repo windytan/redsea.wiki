@@ -79,6 +79,6 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 | `location`      | integer | Location code, or reference to the location database. |
 | `road_number`   | string | Human-readable road number for the event (requires location database). |
 | `span_from`   | string | Human-readable starting point for the event, for instance an intersection on a highway (requires location database). |
-| `span_from`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
+| `span_to`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
 | `update_class`   | integer | Message replaces previous messages of this class. |
 | `urgency`   | integer | Message urgency (0-2): normal/urgent/extremely urgent. |
