@@ -65,3 +65,20 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 | `scope`            | array of string | One or more of inter-road, national, regional, urban. |
 | `service_id`       | integer | Identifies this TMC service. |
 | `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
+
+### `message`
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `coordinates`    | array of objects | List of coordinate pairs along the affected route. A coordinate pair has a North latitude (`lat`) and East longitude (`lon`) as floating-point numbers. (requires location database) |
+| `description`    | string | Human-readable description of the event. |
+| `direction`      | string | Whether this event affects only one direction (`single` or `both`). |
+| `encrypted_location`      | uint16_t | Location code in its encrypted form. |
+| `event_codes`      | array of integers | List of event codes, or references to the event code list. |
+| `extent`      | string | The event affects this many points from the point location. This is represented as a string to allow for negative-direction zero-extent events (`-0`). |
+| `location`      | integer | Location code, or reference to the location database. |
+| `road_number`   | string | Human-readable road number for the event (requires location database). |
+| `span_from`   | string | Human-readable starting point for the event, for instance an intersection on a highway (requires location database). |
+| `span_from`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
+| `update_class`   | integer | Message replaces previous messages of this class. |
+| `urgency`   | integer | Message urgency (0-2): normal/urgent/extremely urgent. |
