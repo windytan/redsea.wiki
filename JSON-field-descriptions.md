@@ -1,3 +1,5 @@
+A list of RDS features decoded by redsea.
+
 ## Basic info
 
 | Name               | Type          | Description  |
