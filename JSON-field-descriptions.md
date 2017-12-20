@@ -6,7 +6,7 @@
 | `bler`               | integer       | Block error rate, or the percentage of blocks that had errors before error correction. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC. |
-| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339.) |
+| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. |
 | `country`            | string        | ISO 3166-1 country code for this program. |
 | `group`              | string        | Group type for this group. |
 | `has_linkage`        | boolean       | |
