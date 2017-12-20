@@ -52,6 +52,8 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 
 ## TMC
 
+Some stations broadcast traffic messages via TMC. An appropriate location database is required to make sense of the location codes. Additionally, the location codes may be encrypted.
+
 ### `system_info`
 
 | Name               | Type          | Description  |
