@@ -11,19 +11,38 @@ A list of RDS features decoded by redsea.
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. |
 | `country`            | string        | ISO 3166-1 country code for this program. |
 | `group`              | string        | Group type for this group. |
-| `has_linkage`        | boolean       | |
+| `has_linkage`        | boolean       | This station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
 | `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed every 0A group. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed on every 2A group. |
 | `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
+| `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
+| `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
 | `rx_time`            | string        | Time at decoder when `--timestamp` is specified. |
 | `radiotext`          | string        | A RadioText message of up to 64 characters. |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
+
+## Other Networks (EON) info
+
+Some stations transmit information about programmes on other channels. This will be under the `other_network` object in group 14A.
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `alt_kilohertz`      | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
+| `has_linkage`        | boolean       | The other station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
+| `kilohertz`      | integer | Carrier frequency for the other station. |
+| `linkage_set`        | integer       | When `has_linkage` is true, this station is currently transmitting common audio with other stations having the same `linkage_set` number and country code. |
+| `pi`                 | string        | The other station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
+| `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
+| `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
+| `prog_type`          | string        | Type of programming running at the moment on the other station. |
+| `ps`                 | string        | Program Service name; an 8-character identifier for the other station. |
+| `ta`                 | boolean       | Traffic Announcement flag. A traffic announcement is currently being broadcast on the other station. | 
 
 ## ODA info
 
