@@ -1,4 +1,4 @@
-A list of RDS features decoded by redsea.
+Redsea outputs newline-delimited JSON, which means every line is a valid JSON object containing one or several of the properties below.
 
 ## Basic info
 
