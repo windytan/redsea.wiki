@@ -8,8 +8,10 @@ For Raspberry Pi 1 it's necessary to change `-A std` to `-A fast`. This way
 more CPU cycles will be left to redsea.
 
 Note that `rtl_fm` will tune the receiver a bit off-center; this is normal and
-is done to avoid the DC spike. See the `rtl_fm` FAQ for more about this
+is done to avoid the DC spike. See the [`rtl_fm` FAQ][rtl_fm FAQ] for more about this
 behavior.
+
+[rtl_fm FAQ]: http://kmkeen.com/rtl-demod-guide/
 
 ## Listening and decoding live
 
