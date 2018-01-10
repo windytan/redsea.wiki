@@ -13,6 +13,12 @@ behavior.
 
 [rtl_fm FAQ]: http://kmkeen.com/rtl-demod-guide/
 
+## Writing RDS Spy compatible sample files
+
+    $ rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 40 -F 9 $@ | \
+    > redsea -x | tee `head -12l | tail -1l | \
+    > cut -d" " -f1`_`date +%F`_`date +%k`-`date +%M`-`date +%S`_$2Hz.spy 
+
 ## Listening and decoding live
 
 The `--feed-through` option lets you use both the original signal and
