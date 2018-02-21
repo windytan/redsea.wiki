@@ -25,7 +25,7 @@ The `--feed-through` option lets you use both the original signal and
 the decoded RDS via different streams. For example, the signal can be listened
 to using `sox`, while RDS groups are printed to stderr:
 
-    $ rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 40 -F 9 -f 87.9M |\
+    $ rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M |\
     > redsea --feed-through |\
     > play -t .s16 -r 171k -c 1 -
 
