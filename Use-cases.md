@@ -2,7 +2,7 @@
 
 The full command to decode RDS live via `rtl_fm` is:
 
-    $ rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 40 -F 9 -f 87.9M | redsea
+    $ rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M | redsea
 
 For Raspberry Pi 1 it's necessary to change `-A std` to `-A fast`. This way
 more CPU cycles will be left to redsea.
