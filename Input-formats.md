@@ -1,13 +1,13 @@
-## Raw MPX
+## Raw multiplex (MPX)
 
-By default, if no command-line option is given, redsea expects a raw MPX input via stdin:
+By default, if no command-line option is given, redsea expects a raw FM multiplex input via stdin:
 
 * format: PCM
 * sample rate: 171 kHz
 * encoding: signed 16-bit little-endian
 * channels: 1
 
-MPX refers to an FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without decoding stereo.
+MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without decoding stereo.
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx2.png)
 
