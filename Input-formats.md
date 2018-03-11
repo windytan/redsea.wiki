@@ -13,7 +13,9 @@ MPX refers to an FM multiplex signal at baseband, with its possible stereo subca
 
 The default sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate requires resampling and can be specified using `-r`. The rate can't be lower than 128,000 Hz though.
 
-MPX can also be read from a WAV file (or any other format supported by libaudiofile) using `-f filename.wav`.
+Multi-channel MPX can be specified with `--channels`. Each channel is demodulated independently and this is indicated in the output JSON stream with the `channel` field. 
+
+MPX can also be read from a WAV file (or any other format supported by libaudiofile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
 
 ## Hex groups
 
