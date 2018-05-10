@@ -3,8 +3,8 @@
 This wiki had information that goes past the readme, namely:
 
 * [Installation](Installation)
-* [Command line options](Command_line_options)
-* [Input formats](Input_formats)
-* [JSON field descriptions](JSON_field_descriptions)
-* [Use cases](Use_cases)
+* [Command line options](Command-line-options)
+* [Input formats](Input-formats)
+* [JSON field descriptions](JSON-field-descriptions)
+* [Use cases](Use-cases)
 
