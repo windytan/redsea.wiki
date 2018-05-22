@@ -24,8 +24,8 @@ behavior.
 ## Decoding MPX from a file or via sound card
 
 It's easy to decode audio files containing a demodulated FM carrier. Note that
-the file must have around 128k samples per second or more; 171k will work
-fastest.
+the file must have around 128k samples per second or more. 171k will work
+fastest, because it doesn't require resampling internally.
 
     redsea -f multiplex.wav
 
