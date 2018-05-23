@@ -1,4 +1,4 @@
-## Live decoding with rtl_fm
+## Live decoding from RTL-SDR
 
 The full command to decode RDS live via `rtl_fm` is:
 
