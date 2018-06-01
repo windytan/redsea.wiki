@@ -33,16 +33,16 @@ Some stations transmit information about programmes on other channels. This will
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `alt_kilohertz`      | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
-| `has_linkage`        | boolean       | The other station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
-| `kilohertz`      | integer | Carrier frequency for the other station. |
-| `linkage_set`        | integer       | When `has_linkage` is true, this station is currently transmitting common audio with other stations having the same `linkage_set` number and country code. |
-| `pi`                 | string        | The other station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
-| `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
-| `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
-| `prog_type`          | string        | Type of programming running at the moment on the other station. |
-| `ps`                 | string        | Program Service name; an 8-character identifier for the other station. |
-| `ta`                 | boolean       | Traffic Announcement flag. A traffic announcement is currently being broadcast on the other station. | 
+| `other_network.` `alt_kilohertz`      | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
+| `other_network.` `has_linkage`        | boolean       | The other station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
+| `other_network.` `kilohertz`      | integer | Carrier frequency for the other station. |
+| `other_network.` `linkage_set`        | integer       | When `has_linkage` is true, this station is currently transmitting common audio with other stations having the same `linkage_set` number and country code. |
+| `other_network.` `pi`                 | string        | The other station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
+| `other_network.` `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
+| `other_network.` `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
+| `other_network.` `prog_type`          | string        | Type of programming running at the moment on the other station. |
+| `other_network.` `ps`                 | string        | Program Service name; an 8-character identifier for the other station. |
+| `other_network.` `ta`                 | boolean       | Traffic Announcement flag. A traffic announcement is currently being broadcast on the other station. | 
 
 ## ODA info
 
@@ -75,7 +75,7 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 
 Some stations broadcast traffic messages via TMC. An appropriate location database is required to make sense of the location codes. Additionally, the location codes may be encrypted.
 
-### `system_info`
+### System info
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
@@ -89,7 +89,7 @@ Some stations broadcast traffic messages via TMC. An appropriate location databa
 | `tmc.system_info.` `service_id`       | integer | Identifies this TMC service. |
 | `tmc.system_info.` `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
 
-### `message`
+### Message
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
@@ -97,7 +97,7 @@ Some stations broadcast traffic messages via TMC. An appropriate location databa
 | `tmc.message.` `description`    | string | Human-readable description of the event. |
 | `tmc.message.` `direction`      | string | Whether this event affects only one direction (`single` or `both`). |
 | `tmc.message.` `encrypted_location`      | uint16_t | Location code in its encrypted form. |
-| `tmc.message.` `tmc.message.` `event_codes`      | array of integers | List of event codes, or references to the event code list. |
+| `tmc.message.` `event_codes`      | array of integers | List of event codes, or references to the event code list. |
 | `tmc.message.` `extent`      | string | The event affects this many points from the point location. This is represented as a string to allow for negative-direction zero-extent events (`-0`). |
 | `tmc.message.` `location`      | integer | Location code, or reference to the location database. |
 | `tmc.message.` `road_number`   | string | Human-readable road number for the event (requires location database). |
