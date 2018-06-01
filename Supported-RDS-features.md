@@ -104,4 +104,4 @@ Some stations broadcast traffic messages via TMC. An appropriate location databa
 | `tmc.message.` `span_from`   | string | Human-readable starting point for the event, for instance an intersection on a highway (requires location database). |
 | `tmc.message.` `span_to`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
 | `tmc.message.` `update_class`   | integer | Message replaces previous messages of this class. |
-| `tmc.message.` `urgency`   | integer | Message urgency (0-2): normal/urgent/extremely urgent. |
+| `tmc.message.` `urgency`   | string | Message urgency: normal (`none`), urgent (`U`), extremely urgent (`X`). |
