@@ -51,8 +51,8 @@ These will be under the `open_data_app` object.
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `open_data_app.` `oda_group`      | string | The group type that carries this Open Data Application. |
-| `app_name`      | string | A human-readable name for this Open Data Application. |
-| `message`      | array of uint16_t | Application-specific data. |
+| `open_data_app.` `app_name`      | string | A human-readable name for this Open Data Application. |
+| `open_data_app.` `message`      | array of uint16_t | Application-specific data. |
 
 ## RadioText Plus
 
@@ -60,9 +60,9 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `item_running`      | boolean | True if the item this RT+ is referring to is currently running. |
-| `item_toggle`      | integer | Alternates between 0 and 1 to indicate that the item changed. |
-| `tags`      | array of objects | One or more substrings tagged with content-types (see below). |
+| `radiotext_plus.` `item_running`      | boolean | True if the item this RT+ is referring to is currently running. |
+| `radiotext_plus.` `item_toggle`      | integer | Alternates between 0 and 1 to indicate that the item changed. |
+| `radiotext_plus.` `tags`      | array of objects | One or more substrings tagged with content-types (see below). |
 
 `tags` is an array of objects like so:
 
@@ -79,29 +79,29 @@ Some stations broadcast traffic messages via TMC. An appropriate location databa
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `activity_time`    | integer | (TMC enchanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
-| `delay_time`       | integer | (TMC enchanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
-| `encryption_id`    | integer | Encryption ID, when the service is encrypted. |
-| `gap`              | integer | Number of groups between successive 8A groups; for battery saving purposes. |
-| `is_encrypted`     | boolean | Location information of messages is encrypted. |
-| `is_on_alt_freq`   | boolean | Alternative frequencies carry TMC. |
-| `scope`            | array of string | One or more of inter-road, national, regional, urban. |
-| `service_id`       | integer | Identifies this TMC service. |
-| `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
+| `tmc.system_info.` `activity_time`    | integer | (TMC enchanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
+| `tmc.system_info.` `delay_time`       | integer | (TMC enchanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
+| `tmc.system_info.` `encryption_id`    | integer | Encryption ID, when the service is encrypted. |
+| `tmc.system_info.` `gap`              | integer | Number of groups between successive 8A groups; for battery saving purposes. |
+| `tmc.system_info.` `is_encrypted`     | boolean | Location information of messages is encrypted. |
+| `tmc.system_info.` `is_on_alt_freq`   | boolean | Alternative frequencies carry TMC. |
+| `tmc.system_info.` `scope`            | array of string | One or more of inter-road, national, regional, urban. |
+| `tmc.system_info.` `service_id`       | integer | Identifies this TMC service. |
+| `tmc.system_info.` `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
 
 ### `message`
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `coordinates`    | array of objects | List of coordinate pairs along the affected route. A coordinate pair has a North latitude (`lat`) and East longitude (`lon`) as floating-point numbers. (requires location database) |
-| `description`    | string | Human-readable description of the event. |
-| `direction`      | string | Whether this event affects only one direction (`single` or `both`). |
-| `encrypted_location`      | uint16_t | Location code in its encrypted form. |
-| `event_codes`      | array of integers | List of event codes, or references to the event code list. |
-| `extent`      | string | The event affects this many points from the point location. This is represented as a string to allow for negative-direction zero-extent events (`-0`). |
-| `location`      | integer | Location code, or reference to the location database. |
-| `road_number`   | string | Human-readable road number for the event (requires location database). |
-| `span_from`   | string | Human-readable starting point for the event, for instance an intersection on a highway (requires location database). |
-| `span_to`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
-| `update_class`   | integer | Message replaces previous messages of this class. |
-| `urgency`   | integer | Message urgency (0-2): normal/urgent/extremely urgent. |
+| `tmc.message.` `coordinates`    | array of objects | List of coordinate pairs along the affected route. A coordinate pair has a North latitude (`lat`) and East longitude (`lon`) as floating-point numbers. (requires location database) |
+| `tmc.message.` `description`    | string | Human-readable description of the event. |
+| `tmc.message.` `direction`      | string | Whether this event affects only one direction (`single` or `both`). |
+| `tmc.message.` `encrypted_location`      | uint16_t | Location code in its encrypted form. |
+| `tmc.message.` `tmc.message.` `event_codes`      | array of integers | List of event codes, or references to the event code list. |
+| `tmc.message.` `extent`      | string | The event affects this many points from the point location. This is represented as a string to allow for negative-direction zero-extent events (`-0`). |
+| `tmc.message.` `location`      | integer | Location code, or reference to the location database. |
+| `tmc.message.` `road_number`   | string | Human-readable road number for the event (requires location database). |
+| `tmc.message.` `span_from`   | string | Human-readable starting point for the event, for instance an intersection on a highway (requires location database). |
+| `tmc.message.` `span_to`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
+| `tmc.message.` `update_class`   | integer | Message replaces previous messages of this class. |
+| `tmc.message.` `urgency`   | integer | Message urgency (0-2): normal/urgent/extremely urgent. |
