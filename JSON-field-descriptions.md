@@ -50,7 +50,7 @@ These will be under the `open_data_app` object.
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `oda_group`      | string | The group type that carries this Open Data Application. |
+| `open_data_app.` `oda_group`      | string | The group type that carries this Open Data Application. |
 | `app_name`      | string | A human-readable name for this Open Data Application. |
 | `message`      | array of uint16_t | Application-specific data. |
 
