@@ -15,8 +15,8 @@ Redsea outputs newline-delimited JSON, which means every line is a valid JSON ob
 | `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
-| `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed every 0A group. |
-| `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed on every 2A group. |
+| `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
+| `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
 | `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
 | `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
 | `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
