@@ -11,7 +11,7 @@ MPX refers to a demodulated FM multiplex signal at baseband, with its possible s
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx2.png)
 
-The default sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate requires resampling and can be specified using `-r`. The rate can't be lower than 128,000 Hz though.
+The default sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally and can be specified using `-r`. The rate can't be lower than 128,000 Hz though.
 
 Multi-channel MPX can be specified with `--channels`. Each channel is demodulated independently and this is indicated in the output JSON stream with the `channel` field. 
 
