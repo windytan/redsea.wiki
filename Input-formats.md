@@ -13,9 +13,9 @@ MPX refers to a demodulated FM multiplex signal at baseband, with its possible s
 
 The default sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally and can be specified using `-r`. The rate can't be lower than 128,000 Hz though.
 
-Multi-channel MPX can be specified with `--channels`. Each channel is demodulated independently and this is indicated in the output JSON stream with the `channel` field. 
+Multiple stations can be decoded simultaneously using multi-channel MPX input, specified with `--channels`. Each channel is demodulated independently and this is indicated in the output JSON stream with the `channel` field.  This format consists of multi-channel _frames_; a frame is a block of samples, one sample for each channel. 
 
-MPX can also be read from a WAV file (or any other format supported by libaudiofile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
+MPX can also be read from a WAV file (or any other format supported by libsndfile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
 
 ## Hex groups
 
