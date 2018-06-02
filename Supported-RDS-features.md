@@ -5,7 +5,7 @@ Redsea outputs newline-delimited JSON, which means every line is a valid JSON ob
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
-| `bler`               | integer       | Block error rate, or the percentage of blocks that had errors before error correction. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
+| `bler`               | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC. |
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. |
