@@ -1,6 +1,6 @@
 **redsea** is a decoder for FM-RDS.
 
-This wiki had information that goes past the readme, namely:
+This wiki contains information that goes past the readme, namely:
 
 * [Installation](Installation)
 * [Command line options](Command-line-options)
