@@ -7,4 +7,4 @@ This wiki contains information that goes past the readme, namely:
 * [Input formats](Input-formats)
 * [Supported RDS features](Supported-RDS-features)
 * [Use cases](Use-cases)
-* [Benchmark results][Benchmark-results]
+* [Benchmark results](Benchmark-results)
