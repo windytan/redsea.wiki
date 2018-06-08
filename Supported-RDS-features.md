@@ -79,15 +79,15 @@ Some stations broadcast traffic messages via TMC. An appropriate location databa
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `tmc.system_info.` `activity_time`    | integer | (TMC enchanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
-| `tmc.system_info.` `delay_time`       | integer | (TMC enchanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
+| `tmc.system_info.` `activity_time`    | integer | (TMC enhanced mode) Position of the start of the activity/window sequence, referenced from the minute's edge, in seconds. |
+| `tmc.system_info.` `delay_time`       | integer | (TMC enhanced mode) The time in a time slot during which 8A groups may be transmitted (seconds). |
 | `tmc.system_info.` `encryption_id`    | integer | Encryption ID for an encrypted service. |
 | `tmc.system_info.` `gap`              | integer | Number of groups between successive 8A groups; for battery saving purposes. |
 | `tmc.system_info.` `is_encrypted`     | boolean | True if the location information of messages is encrypted. |
 | `tmc.system_info.` `is_on_alt_freq`   | boolean | True if alternative frequencies carry TMC. |
 | `tmc.system_info.` `scope`            | array of string | One or more of inter-road, national, regional, urban. |
 | `tmc.system_info.` `service_id`       | integer | Identifies this TMC service. |
-| `tmc.system_info.` `window_time`      | integer | (TMC enchanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
+| `tmc.system_info.` `window_time`      | integer | (TMC enhanced mode) The time in a time slot during which transmission of 8A groups is suspended (seconds). |
 
 ### Message
 
