@@ -1,11 +1,18 @@
 Redsea outputs newline-delimited JSON, which means every line is a valid JSON object containing one or several of the properties below.
 
+## Meta
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `bler`             | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
+| `channel`          | integer       | For multi-channel MPX input, the number of the channel this group was received on (zero-based). |
+| `rx_time`          | string        | Time at decoder when `--timestamp` is specified. |
+
 ## Basic info
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
-| `bler`               | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC. |
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. |
@@ -22,7 +29,6 @@ Redsea outputs newline-delimited JSON, which means every line is a valid JSON ob
 | `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
-| `rx_time`            | string        | Time at decoder when `--timestamp` is specified. |
 | `radiotext`          | string        | A RadioText message of up to 64 characters. |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
