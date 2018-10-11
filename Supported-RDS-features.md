@@ -81,6 +81,8 @@ RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of
 
 Some stations broadcast traffic messages via TMC. An appropriate location database is required to make sense of the location codes. Additionally, the location codes may be encrypted.
 
+Redsea should never be used for navigation or relied upon for emergency information.
+
 ### System info
 
 | Name               | Type          | Description  |
