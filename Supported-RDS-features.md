@@ -2,6 +2,8 @@ Redsea outputs newline-delimited JSON, which means every line is a valid JSON ob
 
 ## Meta
 
+These fields are locally generated descriptions of the group or stream.
+
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `bler`             | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
