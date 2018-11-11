@@ -20,14 +20,14 @@ behavior.
     airspy_rx -d -r /dev/stdout -f 87.9 -a 2500000 -v 15 -m 15 -l 14 |\
       csdr convert_i16_f | csdr fir_decimate_cc 10 0.05 HAMMING |\
       csdr fmdemod_quadri_cf | csdr convert_f_i16 |\
-      redsea -r 250000
+      redsea -r 250k
 
 Or HackRF:
 
     hackrf_transfer -f 87900000 -s 10000000 |\
       csdr convert_i16_f | csdr fir_decimate_cc 40 0.0125 HAMMING |\
       csdr fmdemod_quadri_cf | csdr convert_f_i16 |\
-      redsea -r 250000
+      redsea -r 250k
 
 ## Decoding MPX from a file or via sound card
 
