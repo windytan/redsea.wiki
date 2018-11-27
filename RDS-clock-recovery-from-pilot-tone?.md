@@ -1,10 +1,10 @@
 Question: Could the stereo pilot tone be used for more robust RDS clock recovery?
 
-### Short answer
+## Short answer
 
 Yes, in some cases.
 
-### Long answer
+## Long answer
 
 Currently Redsea does not use the pilot tone in any way; it is discarded by filtering.
 
@@ -14,35 +14,44 @@ The RDS standard says that the subcarrier should be phase-locked to the third ha
 * Some stations don't lock the RDS to the pilot, so there may also be a frequency difference.
 * Some stations don't even have a pilot tone, if they don't transmit in stereo.
 
-### Measurements
+## Measurements
 
 Here's a random selection of measurements of FM signals around Europe. They show the phase angle or rotation frequency of the resulting RDS constellation when the subcarrier is downmixed with an oscillator locked to the third harmonic of the pilot tone. The zero-point of the phase angle is arbitrarily set to that of Vikerraadio.
 
-Stations marked 'n/a' don't transmit a stereo pilot tone.
+### RDS locked to pilot
 
-| Station           | Location | d_freq   | d_phase  |
-|-------------------|----------|----------|----------|
-| Ouï FM            | Paris FR   | 0        | +20°     |
-| Fun Radio         | Paris FR   | 0        | +90°     |
-| Radio Nova        | Paris FR   | 0        | -45°     |
-| Notre Dame        | Paris FR   | 0        | +20°     |
-| NRJ               | Paris FR   | 0        | -20°     |
-| Sud Plus          | Paris FR   | 0        | +90°     |
-| Virgin            | Paris FR   | 0        | -45°     |
-| Europe 1          | Paris FR   | n/a      | n/a      |
-| FIP               | Paris FR   | 0        | -45°     |
-| France Info       | Paris FR   | n/a      | n/a      |
-| RTL2              | Paris FR   | –0.7 Hz  | rotating |
-| France Bleu 107.1 | Paris FR   | 0        | +60°     |
-| RFM               | Paris FR   | 0        | +60°     |
-| MARC              | Paris FR   | 0        | +90°     |
-| Vikerraadio       | Tallinn EE | 0        | 0°       |
-| Yle Yksi          | Espoo FI | 0        | -45°     |
-| Yle Suomi         | Espoo FI | 0        | -45°     |
-| Yle Puhe          | Espoo FI | 0        | -45°     |
-| Radio Nova        | Espoo FI | 0        | -45°     |
-| Business FM       | Helsinki FI | 0     | +20°     |
-| Lähiradio         | Helsinki FI | 0     | -20°     |
-| Sputnik           | Helsinki FI | -1.0 Hz | rotating |
-| Bassoradio        | Helsinki FI | -1.0 Hz | rotating |
-| Iskelmä           | Helsinki FI | 0       | +60° |
+| Station           | Location    | d_freq   | d_phase  |
+|-------------------|-------------|----------|----------|
+| Ouï FM            | Paris FR    | 0        | +20°     |
+| Fun Radio         | Paris FR    | 0        | +90°     |
+| Radio Nova        | Paris FR    | 0        | -45°     |
+| Notre Dame        | Paris FR    | 0        | +20°     |
+| NRJ               | Paris FR    | 0        | -20°     |
+| Sud Plus          | Paris FR    | 0        | +90°     |
+| Virgin            | Paris FR    | 0        | -45°     |
+| FIP               | Paris FR    | 0        | -45°     |
+| France Bleu 107.1 | Paris FR    | 0        | +60°     |
+| RFM               | Paris FR    | 0        | +60°     |
+| MARC              | Paris FR    | 0        | +90°     |
+| Vikerraadio       | Tallinn EE  | 0        | 0°       |
+| Yle Yksi          | Espoo FI    | 0        | -45°     |
+| Yle Suomi         | Espoo FI    | 0        | -45°     |
+| Yle Puhe          | Espoo FI    | 0        | -45°     |
+| Radio Nova        | Espoo FI    | 0        | -45°     |
+| Business FM       | Helsinki FI | 0        | +20°     |
+| Lähiradio         | Helsinki FI | 0        | -20°     |
+| Iskelmä           | Espoo FI    | 0        | +60°     |
+
+### RDS not locked to pilot
+| Station           | Location    | d_freq   | d_phase  |
+|-------------------|-------------|----------|----------|
+| RTL2              | Paris FR    | –0.7 Hz  | rotating |
+| Sputnik           | Helsinki FI | -1.0 Hz  | rotating |
+| Bassoradio        | Helsinki FI | -1.0 Hz  | rotating |
+
+### RDS only, no pilot tone
+| Station           | Location    | d_freq   | d_phase  |
+|-------------------|-------------|----------|----------|
+| Europe 1          | Paris FR    | n/a      | n/a      |
+| France Info       | Paris FR    | n/a      | n/a      |
+| Järviradio        | Helsinki FI | n/a      | n/a      |
