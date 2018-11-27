@@ -41,3 +41,6 @@ Stations marked 'n/a' don't transmit a stereo pilot tone.
 | Yle Suomi         | Espoo FI | 0        | -45°     |
 | Yle Puhe          | Espoo FI | 0        | -45°     |
 | Radio Nova        | Espoo FI | 0        | -45°     |
+| Business FM       | Helsinki FI | 0     | +20°     |
+| Lähiradio         | Helsinki FI | 0     | -20°     |
+| Sputnik           | Helsinki FI | -1.0 Hz | rotating |
