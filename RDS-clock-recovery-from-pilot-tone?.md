@@ -41,7 +41,7 @@ Here's a random selection of measurements of FM signals around Europe. They show
 | Station           | Location    | d_freq   | d_phase  |
 |-------------------|-------------|----------|----------|
 | RTL2              | Paris FR    | –0.7 Hz  | rotating |
-| Sputnik           | Helsinki FI | -1.0 Hz  | rotating |
+| I LUV 2K          | Helsinki FI | -1.0 Hz  | rotating |
 | Bassoradio        | Helsinki FI | -1.0 Hz  | rotating |
 
 ### RDS only, no pilot tone
