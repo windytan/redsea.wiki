@@ -7,8 +7,8 @@ This wiki contains information that goes past the readme, namely:
 * [Input formats](Input-formats)
 * [Supported RDS features](Supported-RDS-features)
 * [Use cases](Use-cases)
-* [Benchmark results](Benchmark-results)
 
 And some discussion on Redsea internals:
 
+* [Benchmark results](Benchmark-results)
 * [RDS clock recovery from pilot tone?](RDS-clock-recovery-from-pilot-tone%3F)
