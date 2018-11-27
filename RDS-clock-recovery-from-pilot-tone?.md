@@ -45,3 +45,4 @@ Stations marked 'n/a' don't transmit a stereo pilot tone.
 | Lähiradio         | Helsinki FI | 0     | -20°     |
 | Sputnik           | Helsinki FI | -1.0 Hz | rotating |
 | Bassoradio        | Helsinki FI | -1.0 Hz | rotating |
+| Iskelmä           | Helsinki FI | 0       | +60° |
