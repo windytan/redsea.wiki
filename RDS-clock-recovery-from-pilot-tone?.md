@@ -28,15 +28,10 @@ Here's a random selection of measurements of FM signals around Europe. They show
 | Notre Dame        | Paris FR    | 0        | +20°     |
 | NRJ               | Paris FR    | 0        | -20°     |
 | Sud Plus          | Paris FR    | 0        | +90°     |
-| Virgin            | Paris FR    | 0        | -45°     |
-| FIP               | Paris FR    | 0        | -45°     |
-| France Bleu 107.1 | Paris FR    | 0        | +60°     |
 | RFM               | Paris FR    | 0        | +60°     |
 | MARC              | Paris FR    | 0        | +90°     |
 | Vikerraadio       | Tallinn EE  | 0        | 0°       |
 | Yle Yksi          | Espoo FI    | 0        | -45°     |
-| Yle Suomi         | Espoo FI    | 0        | -45°     |
-| Yle Puhe          | Espoo FI    | 0        | -45°     |
 | Radio Nova        | Espoo FI    | 0        | -45°     |
 | Business FM       | Helsinki FI | 0        | +20°     |
 | Lähiradio         | Helsinki FI | 0        | -20°     |
