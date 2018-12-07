@@ -1,4 +1,4 @@
-Question: Could the stereo pilot tone be used for more robust RDS clock recovery?
+Question: Could the 19 kHz stereo pilot tone be used for more robust RDS clock recovery?
 
 ## Short answer
 
