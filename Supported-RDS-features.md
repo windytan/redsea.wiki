@@ -9,6 +9,7 @@ These fields are locally generated descriptions of the group or stream.
 | `bler`             | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
 | `channel`          | integer       | For multi-channel MPX input, the number of the channel this group was received on (zero-based). |
 | `rx_time`          | string        | Time at decoder when `--timestamp` is specified. |
+| `raw_data`         | string        | The raw group data in hexadecimal format (enabled with `-R` or `--show-raw`). |
 
 ## Basic info
 
