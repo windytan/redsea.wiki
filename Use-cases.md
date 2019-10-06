@@ -17,7 +17,7 @@ behavior.
 
 [csdr](https://github.com/simonyiszk/csdr) can be used to demodulate streams from other radios on the command line, like AirSpy:
 
-    airspy_rx -d -r /dev/stdout -f 87.9 -a 2500000 -g 9 |\
+    airspy_rx -f 87.9 -a 2500000 -g 9 -r /dev/stdout |\
       csdr convert_i16_f | csdr fir_decimate_cc 10 0.05 HAMMING |\
       csdr fmdemod_quadri_cf | csdr convert_f_i16 |\
       redsea -r 250k
