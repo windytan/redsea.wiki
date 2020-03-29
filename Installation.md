@@ -1,8 +1,8 @@
-You will need git, the [liquid-dsp][liquid-dsp] library, and GNU autotools.
+To fetch and compile Redsea from source you will need git, the [liquid-dsp][liquid-dsp] library, and GNU autotools.
 Audio files can be decoded if libsndfile is installed. On macOS (OSX) you will
 also need XCode command-line tools (`xcode-select --install`).
 
-1. Clone the repository (unless you downloaded a release zip file):
+1. Clone the repository (unless you downloaded a release zip file, in which case git is not needed):
 
         $ git clone https://github.com/windytan/redsea.git
         $ cd redsea
