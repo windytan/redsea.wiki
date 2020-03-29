@@ -1,5 +1,8 @@
 ## Live decoding from RTL-SDR
 
+To use Redsea with RTL-SDR you will need to first install the `rtl-sdr` package.
+It should include the FM decoder tool `rtl_fm`.
+
 The full command to decode RDS live via `rtl_fm`, on an FM station at 87.9 MHz, is:
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M | redsea
