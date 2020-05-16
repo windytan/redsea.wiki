@@ -45,7 +45,7 @@ Redsea can read demodulated RDS data in the hex format created by RDS Spy. This 
 
 ## ASCII bits
 
-The ASCII bits input can be useful if you are bit-banging an RDS decoder chip, for instance. It's very simple; just the delta-decoded raw RDS data as a stream of ASCII '0's and '1's. All other characters like line feeds are ignored.
+The ASCII bits input can be useful if you are bit-banging an RDS decoder chip, for instance. It's very simple; just the delta-decoded raw RDS data as a stream of ASCII '0's and '1's. All other characters like spaces and line feeds are ignored.
 
     $ redsea --input-bits
    
