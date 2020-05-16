@@ -28,16 +28,16 @@ Redsea can read demodulated RDS data in the hex format created by RDS Spy. This 
     6403 0441 B741 4520
     6403 245D 2020 2020
 
-    {"di":{"stereo":false},"group":"0A","is_music":false,"pi":"0x6403","prog_type":"
+    {"pi":"0x6403","group":"0A","di":{"stereo":false},"is_music":false,"prog_type":"
     Current affairs","ta":false,"tp":true}
-    {"country":"fi","group":"1A","has_linkage":false,"pi":"0x6403","prog_item_number
+    {"pi":"0x6403","group":"1A","country":"fi","has_linkage":false,"prog_item_number
     ":31828,"prog_item_started":{"day":15,"time":"17:20"},"prog_type":"Current affai
     rs","tp":true}
-    {"group":"14A","other_network":{"pi":"0x6202","tp":false},"pi":"0x6403","prog_ty
+    {"pi":"0x6403","group":"14A","other_network":{"pi":"0x6202","tp":false},"prog_ty
     pe":"Current affairs","tp":true}
-    {"di":{"artificial_head":false},"group":"0A","is_music":false,"pi":"0x6403","pro
+    {"pi":"0x6403","group":"0A","di":{"artificial_head":false},"is_music":false,"pro
     g_type":"Current affairs","ta":false,"tp":true}
-    $ 
+    {"pi":"0x6403","group":"2A","prog_type":"Current affairs","tp":true}
 
 ## ASCII bits
 
@@ -51,5 +51,5 @@ The ASCII bits input can be useful if you are bit-banging an RDS decoder chip, f
     10010110100110010101000101010100110101100000010101000100010101111110110010001011
     10000101110
 
-    {"group":"2A","pi":"0x22E1","prog_type":"Easy listening","tp":true}
+    {"pi":"0x22E1","group":"2A","prog_type":"Easy listening","tp":true}
     $
