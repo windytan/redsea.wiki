@@ -52,4 +52,3 @@ The ASCII bits input can be useful if you are bit-banging an RDS decoder chip, f
     10000101110
 
     {"pi":"0x22E1","group":"2A","prog_type":"Easy listening","tp":true}
-    $
