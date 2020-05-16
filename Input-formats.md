@@ -7,7 +7,7 @@ By default, if no command-line option is given, redsea expects a raw FM multiple
 * encoding: signed 16-bit little-endian
 * channels: 1
 
-MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis.
+MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis. In many SDR programs this is called the NFM mode.
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx2.png)
 
