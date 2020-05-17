@@ -53,4 +53,4 @@ Here's a random selection of measurements of FM signals around Europe. They show
 
 ## Possible solutions
 
-I've been envisioning a command-line option to enable a "specialized demodulator" that locks a PLL to the pilot tone. Later the option could be used for other enhanced demodulation methods, too, like the time integrating PI detector in RDS Spy.
+I've been envisioning a command-line option to enable a "specialized demodulator" that locks a PLL to the pilot tone. Later the option could be used for other enhanced demodulation methods, too, like something similar to the time integrating PI detector in RDS Spy.
