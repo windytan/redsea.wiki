@@ -4,10 +4,12 @@ These results were obtained by running a batch of test MPX recordings through re
 
 Pilot SNR is used as a measure of noisiness because it's relatively simple to calculate. Redsea does not use the pilot tone.
 
-| Test file             | Pilot SNR | % groups ARM  | % groups i7 | %CPU ARM | %CPU i7 |
-|:--------------------- |:--------- | :------------ |:----------- |:-------- |:------- |
-| vikerraadio-171k.s16  |     51 dB |          99.8 |        99.8 |     44.3 |     0.6 |
-| raw-yleyksi-171k.s16  |     36 dB |          99.1 |        99.5 |     37.4 |     0.6 |
-| puhe.s16              |     30 dB |           2.7 |        63.1 |     42.8 |     0.6 |
-| raw-ylesuomi-171k.s16 |     26 dB |          64.5 |        94.0 |     43.2 |     0.6 |
-| nova.s16              |     21 dB |           0.0 |         8.5 |     49.7 |     0.6 |
+On ARMv6 (RasPi 1), redsea uses around 40–45 % CPU, and on i7, around 0.6 %.
+
+| Test file             | Pilot SNR | % groups ARM  | % groups i7 |
+|:--------------------- |:--------- | :------------ |:----------- |
+| vikerraadio-171k.s16  |     51 dB |          99.8 |        99.8 |
+| raw-yleyksi-171k.s16  |     36 dB |          99.1 |        99.5 |
+| puhe.s16              |     30 dB |           2.7 |        63.1 |
+| raw-ylesuomi-171k.s16 |     26 dB |          64.5 |        94.0 |
+| nova.s16              |     21 dB |           0.0 |         8.5 |
