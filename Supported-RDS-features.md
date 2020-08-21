@@ -32,6 +32,7 @@ These fields are locally generated descriptions of the group or stream.
 | `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
+| `pty_name`           | string        | Program type name: A description for the PTY sent as text. |
 | `radiotext`          | string        | A RadioText message of up to 64 characters. |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
@@ -43,6 +44,7 @@ Some stations transmit information about programmes on other channels. This will
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
 | `other_network.` `alt_kilohertz`      | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
+| `other_network.` `broadcaster_data`   | string | Broadcaster-defined freeform data. |
 | `other_network.` `has_linkage`        | boolean       | The other station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
 | `other_network.` `kilohertz`      | integer | Carrier frequency for the other station. |
 | `other_network.` `linkage_set`        | integer       | When `has_linkage` is true, this station is currently transmitting common audio with other stations having the same `linkage_set` number and country code. |
@@ -123,3 +125,20 @@ Redsea should never be used for navigation or relied upon for emergency informat
 | `tmc.message.` `span_to`   | string | Human-readable end point for the event, for instance an intersection on a highway (requires location database). |
 | `tmc.message.` `update_class`   | integer | Message replaces previous messages of this class. |
 | `tmc.message.` `urgency`   | string | Message urgency: normal (`none`), urgent (`U`), extremely urgent (`X`). |
+
+## RDS/DAB cross-referencing
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `dab.` `ensemble_id` | integer     |  |
+| `dab.` `kilohertz`   | integer     |  |
+| `dab.` `mode`        | string      |    |
+
+## Transparent data channels
+Transparent data channels can be used to send any kind of freeform data. Some stations appear to treat the "channels" as addresses to a long string of text, so this interpretation is used here, too.
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `transparent_data.` `address`        | integer      | Address of this channel (0–31). |
+| `transparent_data.` `as_text` | string     | The data in this group as text. |
+| `transparent_data.` `raw`   | string     | The data in this group as hexadecimal. |
+| `transparent_data.` `full_raw` | string     | When 128 bytes are received contiguously, the channels will be concatenated and printed here. |
+| `transparent_data.` `full_text` | string     | When 128 bytes are received contiguously, the channels be concatenated and printed here (interpreted as radiotext). |
