@@ -63,6 +63,13 @@ These will be under the `open_data_app` object.
 | `open_data_app.` `app_name`      | string | A human-readable name for this Open Data Application. |
 | `open_data_app.` `message`      | array of uint16_t | Application-specific data. |
 
+In case of an unsupported ODA app, raw data is printed in the `unknown_oda` object:
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `unknown_oda.` `app_name`      | string | A human-readable name for this Open Data Application. |
+| `unknown_oda.` `raw_data`      | string | Hex-encoded raw data, grouped by spaces. Bad data is replaced with dashes. |
+
 ## RadioText Plus
 
 RadioText+ (`radiotext_plus`) is broadcast by some stations to tag substrings of RadioText, like artist names and song titles.
