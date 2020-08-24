@@ -17,7 +17,7 @@ These fields are locally generated descriptions of the group or stream.
 |:------------------ |:------------- |:----- |
 | `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
-| `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC. |
+| `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec.|
 | `country`            | string        | ISO 3166-1 country code for this program. |
 | `group`              | string        | Group type for this group. |
