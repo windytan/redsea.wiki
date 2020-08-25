@@ -27,7 +27,7 @@ These fields are locally generated descriptions of the group or stream.
 | `language`           | string        | Language of this program, in English. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
-| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number ("0x12AB"). |
+| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). |
 | `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
 | `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
@@ -129,7 +129,8 @@ Redsea should never be used for navigation or relied upon for emergency informat
 ## RDS/DAB cross-referencing
 | Name                 | Type          | Description  |
 |:-------------------- |:------------- |:-----        |
-| `dab.` `ensemble_id` | integer     |  |
+| `dab.` `ensemble_id` | string (`0xABCD` )     |  |
+| `dab.` `channel`     | string      |  |
 | `dab.` `kilohertz`   | integer     |  |
 | `dab.` `mode`        | string      |    |
 
