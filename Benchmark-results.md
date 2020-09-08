@@ -1,10 +1,13 @@
-Redsea's performance is platform-dependent, not only its speed but also the percentage of groups it will be able to decode from noisy signals. This could be due to small differences in the liquid-dsp floating-point algorithms for ARM vs. x86.
+These results were obtained by running a batch of test MPX recordings through redsea v0.17.0 at a real-time speed on two different platforms, a Raspberry Pi 1 (Linux, 700 MHz ARMv6) and a 2013 MacBook Pro (macOS, Intel Core i7).
 
-These results were obtained by running a batch of test MPX recordings through redsea v0.17.0 on two different platforms, a Raspberry Pi 1 (Linux, 700 MHz ARMv6) and a 2013 MacBook Pro (macOS, Intel Core i7). The results refer to the percentage of groups decoded, and the percentage of used CPU time versus test file duration.
+| Arch                    | % CPU   |
+|:----------------------- | :------ |
+| 700 MHz ARMv6 (RasPi 1) | 40–45 % |
+| 2.8 GHz i7              | 0.6 %   |
+
+The following noise performance results refer to the percentage of groups decoded in a few different field recordings. Redsea's noise performance is platform-dependent. This could be due to small differences in the liquid-dsp floating-point algorithms for ARM vs. x86.
 
 Pilot SNR is used as a measure of noisiness because it's relatively simple to calculate. Redsea does not use the pilot tone.
-
-On ARMv6 (RasPi 1), redsea uses around 40–45 % CPU, and on i7, around 0.6 %.
 
 | Test file             | Pilot SNR | % groups ARM  | % groups i7 |
 |:--------------------- |:--------- | :------------ |:----------- |
