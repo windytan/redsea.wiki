@@ -19,7 +19,7 @@ behavior.
 
 [rtl_fm FAQ]: http://kmkeen.com/rtl-demod-guide/
 
-## Live decoding with AirSpy or HackRF
+## Decoding from AirSpy / HackRF / IQ
 
 [csdr](https://github.com/simonyiszk/csdr) can be used to demodulate streams from other radios on the command line, like AirSpy:
 
@@ -34,6 +34,16 @@ Or HackRF:
       csdr convert_i16_f | csdr fir_decimate_cc 40 0.0125 HAMMING |\
       csdr fmdemod_quadri_cf | csdr convert_f_i16 |\
       redsea -r 250k
+
+Or any IQ file at baseband:
+
+    csdr convert_u8_f < iqfile.iq | csdr fir_decimate_cc 40 0.0125 HAMMING |\
+      csdr fmdemod_quadri_cf | csdr convert_f_i16 |\
+      redsea -r 250k
+
+For the IQ file, make sure you choose the first conversion command according to the sample format of your IQ file. Also, make sure that the decimation ratio produces the correct sample rate.
+
+You can even use csdr to shift another signal to baseband before decimation. The csdr readme has examples for frequency shifting.
 
 ## Decoding MPX from a file or via sound card
 
