@@ -32,11 +32,11 @@ you can compile redsea without liquid-dsp (`./configure --without-liquid`).
 The check for MacPorts directories will fail when cross-compiling. This can be
 disabled using the `--without-macports` configure option.
 
-Redsea can also be cross-compiled on Windows via MinGW - see [minwgw64-redsea][mingw64-redsea] on OBS.
-
 # Windows
 
 redsea can be installed using the same instructions for Linux if you are using Windows 10 or newer and have the [Windows Subsystem for Linux][wsl] installed.
+
+Redsea can also be cross-compiled on Windows via MinGW - see [minwgw64-redsea][mingw64-redsea] on OBS.
 
 Alternatively, redsea can be installed using [Cygwin][cygwin].
 
