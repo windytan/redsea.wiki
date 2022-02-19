@@ -1,3 +1,5 @@
+# Linux & macOS
+
 To fetch and compile Redsea from source you will need git, the [liquid-dsp][liquid-dsp] library, and GNU autotools.
 Audio files can be decoded if libsndfile is installed. On macOS (OSX) you will
 also need XCode command-line tools (`xcode-select --install`).
@@ -32,5 +34,66 @@ disabled using the `--without-macports` configure option.
 
 Redsea can also be cross-compiled on Windows via MinGW - see [minwgw64-redsea][mingw64-redsea] on OBS.
 
+# Windows
+
+redsea can be installed using the same instructions for Linux if you are using Windows 10 or newer and have the [Windows Subsystem for Linux][wsl] installed.
+
+Alternatively, redsea can be installed using [Cygwin][cygwin].
+
+1. Use the setup to install [Cygwin][cygwin] and the base-packages if it's not already installed.
+
+2. Install the wget package using the same setup executable
+
+3. Launch the Cygwin Terminal and install apt-cyg (you can skip this if you've already installed it previously):
+
+        $ wget -O apt-cyg https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg
+        $ install apt-cyg /bin
+
+4. Install the packages required to compile [liquid-dsp][liquid-dsp] and redsea:
+
+        $ apt-cyg install make gcc-core gcc-g++ patch bzip2 perl tar xz git autoconf libsndfile-devel automake libiconv-devel git
+
+5. Clone [liquid-dsp][liquid-dsp] from Github:
+
+        $ git clone https://github.com/jgaeddert/liquid-dsp.git
+        $ cd liquid-dsp
+
+6. Build and install [liquid-dsp][liquid-dsp]:
+
+        $ ./bootstrap.sh
+        $ ./configure --prefix=/usr
+        $ make
+        $ make install
+
+7. Repair the header file for liquid-dsp because Cygwin does not allow underscore variables that start with an uppercase when compiling with gcc:
+
+        $ perl -i -p -e 's/(?<=\s)(_[A-Z])(?=[,\)])/\L\1__/g' /usr/include/liquid/liquid.h
+
+8. Clone redsea:
+
+        $ cd ..
+        $ git clone https://github.com/windytan/redsea.git
+        $ cd redsea
+
+9. Apply fix to autoconfiguration for Cygwin:
+
+        $ sed -i 's/darwin\*)/darwin*|cygwin*)/g' configure.ac
+
+9. Compile redsea:
+
+        $ ./autogen.sh && ./configure --prefix=/usr CXXFLAGS="-std=gnu++14" && make
+
+10. Install:
+
+        $ make install
+
+It is also simple to later pull the latest updates and recompile:
+
+        $ git pull
+        $ ./autogen.sh && ./configure --prefix=/usr CXXFLAGS="-std=gnu++14" && make clean && make
+        $ make install
+
 [liquid-dsp]: https://github.com/jgaeddert/liquid-dsp
 [mingw64-redsea]: https://build.opensuse.org/package/show/home:mnhauke:mingw:win64:sdr/mingw64-redsea
+[wsl]: https://docs.microsoft.com/en-us/windows/wsl/install
+[cygwin]: https://www.cygwin.com/
