@@ -75,7 +75,7 @@ Alternatively, redsea can be installed using [Cygwin][cygwin].
         $ git clone https://github.com/windytan/redsea.git
         $ cd redsea
 
-9. Apply fix to autoconfiguration for Cygwin:
+9. Apply fix to auto-configuration for Cygwin so that libiconv is added to the linker settings:
 
         $ sed -i 's/darwin\*)/darwin*|cygwin*)/g' configure.ac
 
