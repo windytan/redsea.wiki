@@ -46,7 +46,11 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 2. Launch the MSYS MinGW x64 shell from the Start Menu.
 
-3. Install the essential packages required to compile all the required components:
+3. Add the MinGW bin folder to the PATH variable:
+
+        $ export PATH=$PATH:/c/msys64/mingw64/bin
+
+4. Install the essential packages required to compile all the required components:
 
         $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv
 
@@ -61,18 +65,18 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
         $ make -f makefile.mingw64 -j clean && make -f makefile.mingw64 -j
 
-8. Clone redsea:
+7. Clone redsea:
 
         $ cd ..
         $ git clone https://github.com/windytan/redsea.git
         $ cd redsea
         
-9. Apply fix to auto-configuration for MinGW so that libiconv is added to the linker settings and remove libc linker flag (MinGW uses msvcrt):
+8. Apply fix to auto-configuration for MinGW so that libiconv is added to the linker settings and remove libc linker flag (MinGW uses msvcrt):
 
         $ sed -i 's/darwin\*)/darwin*|msys*)/g' configure.ac
         $ sed -i 's/-lc //g' src/Makefile.am
 
-10. Compile redsea:
+9. Compile redsea:
 
         $ mkdir -p liquid && cp ../liquid-dsp/include/liquid.h ./liquid/
         $ ./autogen.sh && ./configure LDFLAGS="-L$(pwd)/../liquid-dsp" CXXFLAGS="-D_USE_MATH_DEFINES=1" && make
