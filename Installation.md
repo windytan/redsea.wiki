@@ -95,7 +95,7 @@ It is also simple to later pull the latest updates and recompile:
 
 As an additional side-note, to enable decoding from an RTL-SDR device, you can compile the [rtl-sdr][rtl-sdr] utilities (ie. rtl_fm) in Cygwin using the following steps:
 
-        $ cyg-apt install libusb1.0-devel libtool
+        $ apt-cyg install libusb1.0-devel libtool
         $ git clone git://git.osmocom.org/rtl-sdr.git
         $ cd rtl-sdr
         $ autoreconf -i && ./configure --prefix=/usr && make
