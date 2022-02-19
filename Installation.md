@@ -93,7 +93,21 @@ It is also simple to later pull the latest updates and recompile:
         $ ./autogen.sh && ./configure --prefix=/usr CXXFLAGS="-std=gnu++14" && make clean && make
         $ make install
 
+As an additional side-note, to enable decoding from an RTL-SDR device, you can compile the [rtl-sdr][rtl-sdr] utilities (ie. rtl_fm) in Cygwin using the following steps:
+
+        $ cyg-apt install libusb1.0-devel libtool
+        $ git clone git://git.osmocom.org/rtl-sdr.git
+        $ cd rtl-sdr
+        $ autoreconf -i && ./configure --prefix=/usr && make
+        $ make install
+
+Ensure the RTL-SDR device has the WinUSB driver loaded via [Zadig][zadig] (as is usually required for most RTL-SDR utilities on Windows).
+
+Refer to [[Use cases|Use-cases]] for example usage of rtl_fm with redsea.
+
 [liquid-dsp]: https://github.com/jgaeddert/liquid-dsp
 [mingw64-redsea]: https://build.opensuse.org/package/show/home:mnhauke:mingw:win64:sdr/mingw64-redsea
 [wsl]: https://docs.microsoft.com/en-us/windows/wsl/install
 [cygwin]: https://www.cygwin.com/
+[rtl-sdr]: https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr
+[zadig]: https://zadig.akeo.ie/
