@@ -38,7 +38,53 @@ redsea can be installed using the same instructions for Linux if you are using W
 
 Redsea can also be cross-compiled on Windows via MinGW - see [minwgw64-redsea][mingw64-redsea] on OBS.
 
-Alternatively, redsea can be installed using [Cygwin][cygwin].
+## MSYS2
+
+MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) that can be distributed easily to other users. These instructions are for a 64-bit build.
+
+1. Download and install MSYS2 as per the instructions on the front page of [MSYS2][msys2], including installing the mingw64-gcc packages.
+
+2. Launch the MSYS MinGW x64 shell from the Start Menu.
+
+3. Install the essential packages required to compile all the required components:
+
+        $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv
+
+5. Clone [liquid-dsp][liquid-dsp] from Github and apply MinGW build scripts from CubicSDR:
+
+        $ git clone https://github.com/jgaeddert/liquid-dsp.git
+        $ cd liquid-dsp
+        $ git clone https://github.com/cjcliffe/CubicSDR.git
+        $ cp CubicSDR/external/liquid-dsp/makefile* . && cp CubicSDR/external/liquid-dsp/config.h .
+        
+6. Compile liquid-dsp:
+
+        $ make -f makefile.mingw64 -j clean && make -f makefile.mingw64 -j
+
+8. Clone redsea:
+
+        $ cd ..
+        $ git clone https://github.com/windytan/redsea.git
+        $ cd redsea
+        
+9. Apply fix to auto-configuration for MinGW so that libiconv is added to the linker settings and remove libc linker flag (MinGW uses msvcrt):
+
+        $ sed -i 's/darwin\*)/darwin*|msys*)/g' configure.ac
+        $ sed -i 's/-lc //g' src/Makefile.am
+
+10. Compile redsea:
+
+        $ mkdir -p liquid && cp ../liquid-dsp/include/liquid.h ./liquid/
+        $ ./autogen.sh && ./configure LDFLAGS="-L$(pwd)/../liquid-dsp" CXXFLAGS="-D_USE_MATH_DEFINES=1" && make
+        $ mkdir -p distrib && cp src/redsea.exe distrib/ && ldd src/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
+        
+The distrib folder will contain the redsea executable and all its related dependencies. 
+
+You can now use redsea in tandem with a MinGW build of [rtl-fm][rtl-sdr-windows] (prebuilt) as per the [[Use cases|Use-cases]] on the wiki.
+
+## Cygwin
+
+Redsea can be built from source using [Cygwin][cygwin]. Note that these instructions will produce binaries that will only be usable within a Cygwin environment (it is still possible to execute Cygwin commands from Command Prompt or other shells however).
 
 1. Use the setup to install [Cygwin][cygwin] and the base-packages if it's not already installed.
 
@@ -110,4 +156,6 @@ Refer to [[Use cases|Use-cases]] for example usage of rtl_fm with redsea.
 [wsl]: https://docs.microsoft.com/en-us/windows/wsl/install
 [cygwin]: https://www.cygwin.com/
 [rtl-sdr]: https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr
+[rtl-sdr-windows]: https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr#Windows
 [zadig]: https://zadig.akeo.ie/
+[msys2]: https://www.msys2.org/
