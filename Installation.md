@@ -48,22 +48,22 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 3. Add the MinGW bin folder to the PATH variable:
 
-        $ export PATH=$PATH:/c/msys64/mingw64/bin
+        $ export PATH=$PATH:/mingw64/bin
 
 4. Install the essential packages required to compile all the required components:
 
         $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv
 
-5. Clone [liquid-dsp][liquid-dsp] from Github and apply MinGW build scripts from CubicSDR:
+5. Clone [liquid-dsp][liquid-dsp] from Github:
 
         $ git clone https://github.com/jgaeddert/liquid-dsp.git
         $ cd liquid-dsp
-        $ git clone https://github.com/cjcliffe/CubicSDR.git
-        $ cp CubicSDR/external/liquid-dsp/makefile* . && cp CubicSDR/external/liquid-dsp/config.h .
         
-6. Compile liquid-dsp:
+6. Compile & install liquid-dsp (disable glibc specific checks and headers):
 
-        $ make -f makefile.mingw64 -j clean && make -f makefile.mingw64 -j
+        $ perl -i -p -e 's/(AC_CHECK_LIB\(\[c\].+| sys\/resource.h)//g' configure.ac
+        $ ./bootstrap.sh && ./configure --prefix=/mingw64 && make
+        $ make install
 
 7. Clone redsea:
 
@@ -78,8 +78,7 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 9. Compile redsea:
 
-        $ mkdir -p liquid && cp ../liquid-dsp/include/liquid.h ./liquid/
-        $ ./autogen.sh && ./configure LDFLAGS="-L$(pwd)/../liquid-dsp" CXXFLAGS="-D_USE_MATH_DEFINES=1" && make
+        $ ./autogen.sh && ./configure CXXFLAGS="-D_USE_MATH_DEFINES=1" && make
         $ mkdir -p distrib && cp src/redsea.exe distrib/ && ldd src/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
         
 The distrib folder will contain the redsea executable and all its related dependencies. 
