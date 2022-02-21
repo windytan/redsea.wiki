@@ -70,15 +70,10 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
         $ cd ..
         $ git clone https://github.com/windytan/redsea.git
         $ cd redsea
-        
-8. Apply fix to auto-configuration for MinGW so that libiconv is added to the linker settings and remove libc linker flag (MinGW uses msvcrt):
 
-        $ sed -i 's/darwin\*)/darwin*|msys*)/g' configure.ac
-        $ sed -i 's/-lc //g' src/Makefile.am
+8. Compile redsea:
 
-9. Compile redsea:
-
-        $ ./autogen.sh && ./configure CXXFLAGS="-D_USE_MATH_DEFINES=1" && make
+        $ ./autogen.sh && ./configure && make
         $ mkdir -p distrib && cp src/redsea.exe distrib/ && ldd src/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
         
 The distrib folder will contain the redsea executable and all its related dependencies. 
@@ -124,13 +119,9 @@ Redsea can be built from source using [Cygwin][cygwin]. Note that these instruct
         $ git clone https://github.com/windytan/redsea.git
         $ cd redsea
 
-9. Apply fix to auto-configuration for Cygwin so that libiconv is added to the linker settings:
-
-        $ sed -i 's/darwin\*)/darwin*|cygwin*)/g' configure.ac
-
 9. Compile redsea:
 
-        $ ./autogen.sh && ./configure --prefix=/usr CXXFLAGS="-std=gnu++14" && make
+        $ ./autogen.sh && ./configure --prefix=/usr && make
 
 10. Install:
 
@@ -139,7 +130,7 @@ Redsea can be built from source using [Cygwin][cygwin]. Note that these instruct
 It is also simple to later pull the latest updates and recompile:
 
         $ git pull
-        $ ./autogen.sh && ./configure --prefix=/usr CXXFLAGS="-std=gnu++14" && make clean && make
+        $ ./autogen.sh && ./configure --prefix=/usr && make clean && make
         $ make install
 
 As an additional side-note, to enable decoding from an RTL-SDR device, you can compile the [rtl-sdr][rtl-sdr] utilities (ie. rtl_fm) in Cygwin using the following steps:
