@@ -11,8 +11,8 @@ Pilot SNR is used as a measure of noisiness because it's relatively simple to ca
 
 | Test file             | Pilot SNR | % groups ARM  | % groups i7 |
 |:--------------------- |:--------- | :------------ |:----------- |
-| vikerraadio-171k.s16  |     51 dB |          99.8 |        99.8 |
-| raw-yleyksi-171k.s16  |     36 dB |          99.1 |        99.5 |
-| puhe.s16              |     30 dB |           2.7 |        63.1 |
-| raw-ylesuomi-171k.s16 |     26 dB |          64.5 |        94.0 |
-| nova.s16              |     21 dB |           0.0 |         8.5 |
+| vikerraadio-171k.s16  |    +51 dB |          99.8 |        99.8 |
+| raw-yleyksi-171k.s16  |    +36 dB |          99.1 |        99.5 |
+| puhe.s16              |    +30 dB |           2.7 |        63.1 |
+| raw-ylesuomi-171k.s16 |    +26 dB |          64.5 |        94.0 |
+| nova.s16              |    +21 dB |           0.0 |         8.5 |
