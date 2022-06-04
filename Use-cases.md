@@ -65,8 +65,9 @@ single-channel samples at 171 kHz.
 ## Listening while decoding live
 
 The `--feed-through` option echoes the input signal back to stdout. This lets you use both the original signal and
-the decoded RDS via different streams. For example, the signal can be listened
-to using `sox`, while RDS groups are printed to stderr:
+the decoded RDS via different streams.
+
+For example, the signal can be listened to using `sox`, while RDS groups are printed to stderr:
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M |\
       redsea --feed-through |\
