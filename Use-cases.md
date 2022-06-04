@@ -72,6 +72,13 @@ to using `sox`, while RDS groups are printed to stderr:
       redsea --feed-through |\
       play -t .s16 -r 171k -c 1 -
 
+Or you can use [stereodemux](https://github.com/windytan/stereodemux) to listen in stereo:
+
+    rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M |\
+      redsea --feed-through |\
+      demux -r 171k |\
+      play -t .s16 -r 171k -c 2 -
+
 However, this only works with raw MPX input for now.
 
 ## Writing RDS Spy compatible sample files
