@@ -151,5 +151,5 @@ Refer to [[Use cases|Use-cases]] for example usage of rtl_fm with redsea.
 [cygwin]: https://www.cygwin.com/
 [rtl-sdr]: https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr
 [rtl-sdr-windows]: https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr#Windows
-[zadig]: https://yip.su/2Rx9P8
+[zadig]: https://zadig.akeo.ie/
 [msys2]: https://www.msys2.org/
