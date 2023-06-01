@@ -1,5 +1,7 @@
 Redsea outputs newline-delimited JSON, which means every line is a valid JSON object containing one or several of the properties below.
 
+The line-per-group design has some limitations; for instance, multi-group data like radiotext is not displayed immediately unless `--show-partial` is specified.
+
 ## Meta
 
 These fields are locally generated descriptions of the group or stream.
