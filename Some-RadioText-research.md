@@ -17,5 +17,21 @@ The end of a RadioText string can be signaled with the `0x0D` character. But man
 
 Out of the 308 stations that transmit RadioText,
 * 94 stations make use of the end-of-string character.
-* At least 204 stations pad their messages to 64 characters without an end character.
+* 204 stations pad their messages to 64 characters without an end character, at least once.
 * This leaves us with 10 stations that do something else, what is that?
+
+## Resistant to redsea
+
+There are ~96 stations that carry 2A but where redsea is unable to decode radiotext.
+
+## Weird redsea behavior
+
+This kind of behavior is seen on multiple stations (¶ represents end-of-string marker):
+
+```
+{"pi":"0x7DC9","group":"2A","radiotext":"The Breakup Song by Francesca Battistelli on Z88.3 FM¶","prog_type":"Culture","tp":true}
+{"pi":"0x7DC9","group":"2A","radiotext":"The Breakup Song by Francesca Battistelli on Z88.3 F","prog_type":"Culture","tp":true}
+{"pi":"0x7DC9","group":"2A","radiotext":"The Breakup Song by Francesca Battistelli on Z88.3 FM¶","prog_type":"Culture","tp":true}
+{"pi":"0x7DC9","group":"2A","radiotext":"The Breakup Song by Francesca Battistelli on Z88.3 F","prog_type":"Culture","tp":true}
+{"pi":"0x7DC9","group":"2A","radiotext":"The Breakup Song by Francesca Battistelli on Z88.3 FM¶","prog_type":"Culture","tp":true}
+```
