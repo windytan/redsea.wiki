@@ -3,7 +3,7 @@ While developing a solution to [an issue](https://github.com/windytan/redsea/iss
 Below some statistic and research about those implementations based on 455 recorded stations from around the world from [walczakp/rds-spy-logs](https://github.com/walczakp/rds-spy-logs). Hopefully this research will lead to more robust RadioText reception!
 
 ## Is Group 2B used at all?
-According to the standard, RadioText can be sent either in type 2A or 2B groups. 2A supports a maximum message length of 64 characters; 2B only supports 32-character messages.
+According to the standard, RadioText can be sent either in type 2A or 2B groups. 2A supports a maximum message length of 64 characters; 2B only supports 32-character messages but could be more robust.
 
 In the sample data, there are:
 * 122,968 occurrences of 2A from 308 stations
