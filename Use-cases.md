@@ -1,3 +1,5 @@
+See also: [Input formats](https://github.com/windytan/redsea/wiki/Input-formats)
+
 ## Live decoding from RTL-SDR
 
 To use Redsea with RTL-SDR you will need to first install the `rtl-sdr` package.
