@@ -20,6 +20,8 @@ I have found at least three main methods of conveying the string length that are
 * Method 2: 204 stations pad their messages to 64 characters at least once, not using any end characters.
 * Method 3: Several (how many?) stations end their strings somewhere before 64 characters and use no string terminator.
 
+Redsea can now deal with all three of these methods. Method 3 is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method 1 and Method 2 can sometimes get cut short and be detected as Method 3.
+
 ## Stations evading redsea's decoding
 
 There are ~80 files in `rds-spy-logs` (out of 392 that carry 2A) where redsea will not output a radiotext message, unless you specify `--show-partial`. But why? We can filter out the logs that have a high block error rate (BLER), say, more than 20 %; and those with only a couple of spurious 2A detections. After that we still have 37 logs that resist decoding.
