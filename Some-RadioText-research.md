@@ -18,7 +18,7 @@ The end of a RadioText string can be signaled with the `0x0D` character. But man
 Out of the 308 stations that transmit RadioText,
 * 94 stations make use of the end-of-string character.
 * 204 stations pad their messages to 64 characters without an end character, at least once.
-* This leaves us with 10 stations that do something else, what is that?
+* Several (how many?) stations end their strings before 64 characters and use no string terminator.
 
 ## Resistant to redsea
 
