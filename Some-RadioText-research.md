@@ -13,7 +13,7 @@ It's pretty safe to say that in practice, RadioText is only transmitted in 2A gr
 
 ## String termination
 
-The end of a RadioText string can be signaled with the `0x0D` character. But many stations opt to pad the message up to 64 characters with blank spaces instead.
+The end of a RadioText string can be signaled with the `0x0D` character. But many stations opt to pad the message up to 64 characters with blank spaces instead. Some use neither.
 
 Out of the 308 stations that transmit RadioText,
 * 94 stations make use of the end-of-string character.
