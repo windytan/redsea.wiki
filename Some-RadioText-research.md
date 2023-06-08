@@ -22,7 +22,7 @@ I have found at least three main methods of conveying the string length that are
 
 Redsea can now deal with all three of these methods. Method 3 is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method 1 and Method 2 can sometimes get cut short and be detected as Method 3.
 
-## Stations evading redsea's decoding
+## Stations evading redsea's decoding powers
 
 There are ~80 files in `rds-spy-logs` (out of 392 that carry 2A) where redsea will not output a radiotext message, unless you specify `--show-partial`. But why? We can filter out the logs that have a high block error rate (BLER), say, more than 20 %; and those with only a couple of spurious 2A detections. After that we still have 37 logs that resist decoding.
 
