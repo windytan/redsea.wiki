@@ -68,5 +68,5 @@ The main problems encountered are:
 | 🇷🇴/[EE02](https://github.com/walczakp/rds-spy-logs/blob/master/Romania/EE02_-_2021-07-28_21-08-22.spy) | MUZICAL  | 0 | ⏱ 👾 |
 | 🇸🇪/[E220](https://github.com/walczakp/rds-spy-logs/blob/master/Sweden/E220%20-%202019-05-04%2002-42-16.spy) |   NRJ    | 6 |  |
 | 🇨🇭/[4F14](https://github.com/walczakp/rds-spy-logs/blob/master/Switzerland/4F14%20-%202019-05-04%2020-01-06.spy) | ZUERISEE | 0 | ❗️ |
-| 🇨🇭/[4F15](https://github.com/walczakp/rds-spy-logs/blob/master/Switzerland/4F15%20-%202019-05-04%2019-54-12.spy) | MACDONAL | 4 |  |
+| 🇨🇭/[4F15](https://github.com/walczakp/rds-spy-logs/blob/master/Switzerland/4F15%20-%202019-05-04%2019-54-12.spy) | RADIO 24 | 4 | ❗️ |
 | 🇺🇸/[7A44](https://github.com/walczakp/rds-spy-logs/blob/master/USA/7A44%20-%202019-05-04%2021-49-21.spy) |  FROGGY  | 9 | 🌀 ⚽️ |
