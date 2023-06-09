@@ -3,7 +3,7 @@
 |----------|----------------|-----------|-------------|
 | -c       | --channels     | number    | Number of channels in the raw input signal if more than 1. Channels are interleaved streams of samples that are demodulated independently. |
 | -f       | --file         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work. |
-| -i       | --input        | {bits, hex, mpx, tef} | Decode stdin as FORMAT (see the wiki for more info). |
+| -i       | --input        | {bits, hex, mpx, tef} | Decode stdin as FORMAT (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info). |
 | -r       | --samplerate   | number    | Set stdin sample frequency in Hz. Will use CPU effort to resample if this differs from 171000 Hz. |
 
 # Output options
