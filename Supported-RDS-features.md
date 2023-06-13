@@ -27,6 +27,7 @@ These fields are locally generated descriptions of the group or stream.
 | `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
+| `partial_alt_kilohertz` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
 | `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). |
