@@ -2,6 +2,8 @@ Redsea outputs newline-delimited JSON, which means every line is a valid JSON ob
 
 The line-per-group design has some limitations; for instance, multi-group data like radiotext is not displayed immediately unless `--show-partial` is specified.
 
+The [schema.json](https://github.com/windytan/redsea/blob/master/schema.json) is an attempt at being an up-to-date version of the data types.
+
 ## Meta
 
 These fields are locally generated descriptions of the group or stream.
