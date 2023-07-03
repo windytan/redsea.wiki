@@ -11,7 +11,7 @@ Currently Redsea does not use the pilot tone in any way; it is discarded by filt
 The RDS standard says that the subcarrier should be phase-locked to the third harmonic of the stereo pilot tone. However, there are problems in practice:
 
 * The phase difference would also have to be determined, and there's a lot of variation in the wild.
-* Some stations don't lock the RDS to the pilot, so there may also be a frequency difference.
+* Some stations don't lock the RDS to the pilot, ignoring the standard, so there may also be a frequency difference.
 * Some stations don't even have a pilot tone, if they don't transmit in stereo.
 
 ## Measurements
