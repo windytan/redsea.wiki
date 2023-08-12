@@ -20,7 +20,7 @@ I have found at least three main methods of conveying the string length that are
 * Method 2: 204 stations pad their messages to 64 characters at least once, not using any end characters.
 * Method 3: Several (how many?) stations end their strings somewhere before 64 characters and use no string terminator.
 
-Redsea can now deal with all three of these methods. Method 3 is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method 1 and Method 2 can sometimes get cut short and be detected as Method 3.
+Because Redsea doesn't have a real-time display it needs to know where the string ends. But we can now deal with all three of these methods. Method 3 is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method 1 and Method 2 can sometimes get cut short and be detected as Method 3.
 
 ## Stations evading redsea's decoding powers
 
