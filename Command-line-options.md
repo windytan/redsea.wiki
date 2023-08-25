@@ -1,8 +1,10 @@
 # Input options
+If no options are given, the input is assumed to come via stdin as raw 16-bit signed-integer PCM at 171 kHz. 
+
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
 | -c       | --channels     | number    | Number of channels in the raw input signal if more than 1. Channels are interleaved streams of samples that are demodulated independently. |
-| -f       | --file         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work. |
+| -f       | --file         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work; the file will be resampled if necessary. |
 | -i       | --input        | {bits, hex, mpx, tef} | Decode stdin as FORMAT (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info). |
 | -r       | --samplerate   | number    | Set stdin sample frequency in Hz. Will use CPU effort to resample if this differs from 171000 Hz. |
 
