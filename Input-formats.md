@@ -2,7 +2,7 @@
 
 By default, if no command-line option is given, redsea expects a raw FM multiplex input via stdin:
 
-* format: PCM
+* format: PCM (no headers)
 * sample rate: 171 kHz
 * encoding: signed 16-bit little-endian
 * channels: 1
