@@ -19,7 +19,10 @@ These fields are locally generated descriptions of the group or stream.
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `alt_kilohertz`      | array of integers | Alternative frequencies for this program, often including the current carrier frequency. |
+| `alt_frequencies_a`  | array of integers | Alternative frequencies for this program (kHz,  method A). |
+| `alt_frequencies_b.` `tuned_frequency`  | integer | Tuned frequency (kHz) that this alternative frequency list is for. |
+| `alt_frequencies_b.` `same_programme`   | array of integers | These stations broadcast the same programme. |
+| `alt_frequencies_b.` `regional_variants` | array of integers | A regional variant is running on these frequencies. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec.|
