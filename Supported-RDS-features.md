@@ -32,7 +32,7 @@ These fields are locally generated descriptions of the group or stream.
 | `partial_alt_kilohertz` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
-| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). |
+| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group. If a spurious error corrupts the PI code a cached version will be used. Use `--show-raw` to see the original data. |
 | `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
 | `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
