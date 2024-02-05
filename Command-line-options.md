@@ -13,7 +13,7 @@ If no options are given, the input is assumed to come via stdin as raw 16-bit si
 |----------|----------------|-----------|-------------|
 | -e       | --feed-through |           | Echo the input signal to stdout and print decoded groups to stderr. |
 | -E       | --bler         |           | Display the average block error rate, or the percentage of blocks that had errors before error correction. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
-| -p       | --show-partial |           | Under noisy conditions, redsea may not be able to fully receive all information. Multi-group data such as PS names, RadioText, and alternative frequencies are especially vulnerable. This option makes it display them even if not fully received, as partial_{ps,radiotext,alt_kilohertz}. |
+| -p       | --show-partial |           | Print multi-group data such as PS names, RadioText, and alternative frequencies as soon as it arrives, even if not fully received. Useful for real-time displays or noisy conditions. Data is in partial_{ps,radiotext,alt_kilohertz} |
 | -R       | --show-raw     |           | Show raw group data as hex in the JSON stream. |
 | -t       | --timestamp    | format string | Add [time of decoding](https://github.com/windytan/redsea/wiki/Rx-timestamps) to JSON groups; see `man strftime` for formatting options (or try "%c"). |
 | -u       | --rbds         |           | RBDS mode; use North American program type names and "back-calculate" the station's call sign from its PI code. Note that this calculation gives an incorrect call sign for most stations that transmit TMC; and that the calculation does not make sense outside North America. |
