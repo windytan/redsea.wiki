@@ -7,7 +7,7 @@ It should include the FM decoder tool `rtl_fm`.
 
 The full command to decode RDS live via `rtl_fm`, on an FM station at 87.9 MHz, is:
 
-    rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M | redsea
+    rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M | redsea -r 171k
 
 If you did not run `make install` you should replace `redsea` with the full path to
 the executable, for instance `~/redsea/src/redsea`.
@@ -59,7 +59,9 @@ If your sound card supports recording at high sample rates (192 kHz) you
 can also decode the MPX output of an FM tuner or RDS encoder, for instance
 with this `sox` command:
 
-    rec -t .s16 -r 171k -c 1 - | redsea
+    rec -t .s16 -r 171k -c 1 - | redsea -r 171k
+
+If this doesn't work, try higher sample rates, especially 192 kHz.
 
 By default, the raw MPX input is assumed to be 16-bit signed-integer
 single-channel samples at 171 kHz.
@@ -72,13 +74,13 @@ the decoded RDS via different streams.
 For example, the signal can be listened to using `sox`, while RDS groups are printed to stderr:
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M |\
-      redsea --feed-through |\
+      redsea -r 171k --feed-through |\
       play -t .s16 -r 171k -c 1 -
 
 Or you can use [stereodemux](https://github.com/windytan/stereodemux) to listen in stereo:
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 20 -F 9 -f 87.9M |\
-      redsea --feed-through |\
+      redsea -r 171k --feed-through |\
       demux -r 171k |\
       play -t .s16 -r 171k -c 2 -
 
@@ -89,5 +91,5 @@ However, this only works with raw MPX input for now.
 This command writes a hex-format outputfile with a timestamp in its file name.
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 40 -F 9 $@ | \
-      redsea -x | tee `head -12l | tail -1l | \
+      redsea -x -r 171k | tee `head -12l | tail -1l | \
       cut -d" " -f1`_`date +%F`_`date +%k`-`date +%M`-`date +%S`_$2Hz.spy 
