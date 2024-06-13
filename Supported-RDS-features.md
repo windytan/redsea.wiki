@@ -32,7 +32,9 @@ These fields are locally generated descriptions of the group or stream.
 | `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
+| `long_ps`            | string        | Longer alternative to PS with UTF-8 support. |
 | `partial_alt_kilohertz` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
+| `partial_long_ps`    | string        | When `--show-partial` is specified, the value of the internal Long PS variable is printed for every 15A group. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
 | `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group. If a spurious error corrupts the PI code a cached version will be used. Use `--show-raw` to see the original data. |
@@ -51,7 +53,7 @@ Some stations transmit information about programmes on other channels. This will
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `other_network.` `alt_kilohertz`      | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
+| `other_network.` `alt_frequencies`    | array of integers | Alternative frequencies for the program, often including the current carrier frequency. |
 | `other_network.` `broadcaster_data`   | string | Broadcaster-defined freeform data. |
 | `other_network.` `has_linkage`        | boolean       | The other station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
 | `other_network.` `kilohertz`      | integer | Carrier frequency for the other station. |
