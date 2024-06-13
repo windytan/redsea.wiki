@@ -36,7 +36,7 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 4. Install the essential packages required to compile all the required components:
 
-        $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv
+        $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv mingw-w64-x86_64-meson mingw-w64-x86_64-python3
 
 5. Clone [liquid-dsp][liquid-dsp] from Github:
 
@@ -57,8 +57,8 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 8. Compile redsea:
 
-        $ ./autogen.sh && ./configure && make
-        $ mkdir -p distrib && cp src/redsea.exe distrib/ && ldd src/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
+        $ meson setup build && cd build && meson compile && cd ..
+        $ mkdir -p distrib && cp build/redsea.exe distrib/ && ldd build/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
         
 The distrib folder will contain the redsea executable and all its related dependencies. 
 
@@ -79,7 +79,7 @@ Redsea can be built from source using [Cygwin][cygwin]. Note that these instruct
 
 4. Install the packages required to compile [liquid-dsp][liquid-dsp] and redsea:
 
-        $ apt-cyg install make gcc-core gcc-g++ patch bzip2 perl tar xz git autoconf libsndfile-devel automake libiconv-devel git
+        $ apt-cyg install make meson gcc-core gcc-g++ patch bzip2 perl tar xz git autoconf libsndfile-devel automake libiconv-devel git
 
 5. Clone [liquid-dsp][liquid-dsp] from Github:
 
@@ -105,17 +105,12 @@ Redsea can be built from source using [Cygwin][cygwin]. Note that these instruct
 
 9. Compile redsea:
 
-        $ ./autogen.sh && ./configure --prefix=/usr && make
-
-10. Install:
-
-        $ make install
+        $ meson setup build && cd build && meson compile
 
 It is also simple to later pull the latest updates and recompile:
 
         $ git pull
-        $ ./autogen.sh && ./configure --prefix=/usr && make clean && make
-        $ make install
+        $ cd build && meson compile
 
 As an additional side-note, to enable decoding from an RTL-SDR device, you can compile the [rtl-sdr][rtl-sdr] utilities (ie. rtl_fm) in Cygwin using the following steps:
 
