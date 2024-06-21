@@ -1,6 +1,6 @@
 ## CPU usage
 
-These results were obtained by running a batch of test MPX recordings through redse at a real-time speed on different platforms.
+These results were obtained by running a batch of test MPX recordings through redsea at a real-time speed on different platforms.
 
 | Computer         | CPU           | Redsea version | % CPU   |
 |:-----------------|---------------|----------------|---------|
