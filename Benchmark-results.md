@@ -1,11 +1,13 @@
 ## CPU usage
 
-These results were obtained by running a batch of test MPX recordings through redsea v0.17.0 at a real-time speed on two different platforms, a Raspberry Pi 1 (Linux, 700 MHz ARMv6) and a 2013 MacBook Pro (macOS, Intel Core i7).
+These results were obtained by running a batch of test MPX recordings through redse at a real-time speed on different platforms.
 
 | Computer         | CPU           | Redsea version | % CPU   |
 |:-----------------|---------------|----------------|---------|
 | Raspberry Pi     | 700 MHz ARMv6 | 0.17.0         | 40–45 % |
+| Raspberry Pi 3B  | ARMv7         | 1.0-SNAPSHOT   | 11 %    |
 | 2013 Macbook Pro | 2.8 GHz i7    | 0.17.0         | 0.6 %   |
+| 2021 Macbook Pro | M1 Pro        | 1.0-SNAPSHOT   | 1.1 %   |
 
 ## Noise performance
 
