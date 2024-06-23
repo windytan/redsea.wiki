@@ -24,10 +24,10 @@ However, during redsea's development, the 5-bit error correction hasn't been so 
 
 ## The statistics
 
-This plot shows how enabling vs. disabling forward error correction, or FEC, affects the amount of correct and incorrect data coming through redsea in worsening conditions. When FEC is disabled, so few errors get through that you can't see the dark red bars, but it's on the order of 0.2 % at worst.
+This plot shows how enabling vs. disabling forward error correction, or FEC, affects the amount of correct and incorrect data coming through redsea (y axis) in worsening conditions (x axis). When FEC is disabled, so few errors get through that you can't see the dark red bars, but it's on the order of 0.2 % at worst.
 
 There's more tabulated data in [this discussion](https://github.com/windytan/redsea/issues/35#issuecomment-266853901).
 
-We used purely random noise in this test although the standard specifically talks about burst errors. So it might not reflect a real situation in that sense. Error correction was limites to a maximum of 2-bit bursts.
+We used purely random noise in this test although the standard specifically talks about burst errors. So it might not reflect a real situation in that sense. Error correction was limited to a maximum of two-bit bursts.
 
 ![FEC statistics](https://oona.windytan.com/blogfiles/fec-stats.png)
