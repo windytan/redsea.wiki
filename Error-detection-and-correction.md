@@ -28,6 +28,6 @@ This plot shows how enabling vs. disabling forward error correction, or FEC, aff
 
 There's more tabulated data in [this discussion](https://github.com/windytan/redsea/issues/35#issuecomment-266853901).
 
-We used purely random noise in this test although the standard specifically talks about burst errors. So it might not reflect a real situation in that sense.
+We used purely random noise in this test although the standard specifically talks about burst errors. So it might not reflect a real situation in that sense. Error correction was limites to a maximum of 2-bit bursts.
 
 ![FEC statistics](https://oona.windytan.com/blogfiles/fec-stats.png)
