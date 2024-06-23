@@ -11,11 +11,13 @@ These results were obtained by running a batch of test MPX recordings through re
 
 ## Noise performance
 
-The following noise performance results refer to the percentage of groups decoded in a few different field recordings. Redsea's noise performance is platform-dependent. This could be due to small differences in the liquid-dsp floating-point algorithms for ARM vs. x86.
+The following noise performance results refer to the percentage of groups decoded in a few different field recordings.
+
+Redsea is known to produce platform-dependent results in noisy conditions. Differences can already be seen in downmixing results from liquid-dsp. This could be due to `--fast-math` that liquid-dsp enables by default on `armv7` but not on `aarch64`.
 
 Pilot SNR is used as a measure of noisiness because it's relatively simple to calculate. Redsea does not use the pilot tone.
 
-| Test file             | Pilot SNR | % groups ARM  | % groups i7 |
+| Test file             | Pilot SNR | % groups ARMv6  | % groups i7 |
 |:--------------------- |:--------- | :------------ |:----------- |
 | vikerraadio-171k.s16  |    +51 dB (Excellent) |          99.8 |        99.8 |
 | raw-yleyksi-171k.s16  |    +36 dB |          99.1 |        99.5 |
