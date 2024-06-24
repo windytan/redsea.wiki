@@ -24,7 +24,7 @@ However, during redsea's development, the 5-bit error correction hasn't been so 
 
 ## The statistics
 
-This plot shows how enabling vs. disabling forward error correction, or FEC, affects the amount of correct and incorrect data coming through redsea (y axis) in worsening conditions (x axis). When FEC is disabled, so few errors get through that you can't see the dark red bars, but it's on the order of 0.2 % at worst.
+This plot shows how enabling vs. disabling forward error correction, or FEC, affects the amount of correct and incorrect data coming through redsea 1.0-SNAPSHOT (y axis) in worsening conditions (x axis). When FEC is disabled, so few errors get through that you can't see the dark red bars, but it's on the order of 0.2 % at worst.
 
 There's more tabulated data in [this discussion](https://github.com/windytan/redsea/issues/35#issuecomment-266853901).
 
