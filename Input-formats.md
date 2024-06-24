@@ -1,19 +1,18 @@
 ## Raw multiplex (MPX)
 
-By default, if no command-line option is given, redsea expects a raw FM multiplex input via stdin:
+Raw MPX is the default input format if no command-line option is given. It gets read via stdin.
 
 * format: PCM (no headers)
-* sample rate: 171 kHz
 * encoding: signed 16-bit little-endian
 * channels: 1
 
-For the `sox` tool, this format is described as `-t .s16 -r 171k -c 1`.
+You should at least set the sample rate with `-r <rate_hz>`.
 
-MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis. In many SDR programs this is called the NFM mode.
+MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis. In many SDR programs this is called the NFM mode. It looks like this:
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx2.png)
 
-The default sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally and can be specified using `-r`. The rate can't be lower than 128,000 Hz though.
+A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally. The rate can't be lower than 128,000 Hz though.
 
 ### Multi-channel input
 
@@ -25,7 +24,7 @@ MPX can also be read from a WAV file (or any other format supported by libsndfil
 
 ## Hex groups
 
-Redsea can read demodulated RDS data in the hex format created by RDS Spy. This format has one RDS group per line written as ASCII hexadecimals. Each line must start with the group; space characters are ignored. Bad blocks must be replaced by ----. Lines shorter than 16 characters are ignored. Lines can also contain the RDS Spy timestamp information, since everything following the group is ignored.
+Redsea can read demodulated RDS data in the hex format created by RDS Spy. This format has one RDS group per line written as ASCII hexadecimals. Each line must start with the group; space characters are ignored. Bad blocks must be replaced by ----. Lines shorter than 16 characters are ignored. Lines can also contain the RDS Spy timestamp information or any other comments, since everything following the group is ignored.
 
     $ redsea --input hex
     6403 0440 CB41 594C
