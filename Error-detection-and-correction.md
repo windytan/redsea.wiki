@@ -31,3 +31,5 @@ There's more tabulated data in [this discussion](https://github.com/windytan/red
 We used purely random noise in this test although the standard specifically talks about burst errors. So it might not reflect a real situation in that sense. Error correction was limited to a maximum of two-bit bursts.
 
 ![FEC statistics](https://oona.windytan.com/blogfiles/fec-stats.png)
+
+See [Benchmark results](https://github.com/windytan/redsea/wiki/Benchmark-results) for the impact of SNR.
