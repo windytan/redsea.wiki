@@ -11,16 +11,10 @@ These results were obtained by running a batch of test MPX recordings through re
 
 ## Noise performance
 
-The following noise performance results refer to the percentage of groups decoded in a few different field recordings.
+We measured how redsea 1.0-SNAPSHOT does under noisy conditions on different platforms. We took a recording of a clean MPX and added varying amounts of noise to it. Here, the percentage of correct syndromes received (before error correction) is plotted against an estimate of the signal-to-noise ratio of the RDS subcarrier.
 
-Redsea is known to produce platform-dependent results in noisy conditions. Differences can already be seen in downmixing results from liquid-dsp. This could be due to `--fast-math` that liquid-dsp enables by default on `armv7` but not on `aarch64`.
+![Syndromes vs. snr](https://oona.windytan.com/blogfiles/syndromes-vs-snr-2.png)
 
-Pilot SNR is used as a measure of noisiness because it's relatively simple to calculate. Redsea does not use the pilot tone.
+Platform-dependent differences can already be seen in downmixing results from liquid-dsp. This could be due to `--fast-math` that liquid-dsp enables by default on some platforms like `armv7`.
 
-| Test file             | Pilot SNR | % groups ARMv6  | % groups i7 |
-|:--------------------- |:--------- | :------------ |:----------- |
-| vikerraadio-171k.s16  |    +51 dB (Excellent) |          99.8 |        99.8 |
-| raw-yleyksi-171k.s16  |    +36 dB |          99.1 |        99.5 |
-| puhe.s16              |    +30 dB |           2.7 |        63.1 |
-| raw-ylesuomi-171k.s16 |    +26 dB |          64.5 |        94.0 |
-| nova.s16              |    +21 dB (Noisy) |           0.0 |         8.5 |
+See [Error detection and correction](https://github.com/windytan/redsea/wiki/Error-detection-and-correction) for more discussion and measurements.
