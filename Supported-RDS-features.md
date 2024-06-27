@@ -27,12 +27,13 @@ These fields are locally generated descriptions of the group or stream.
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
 | `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec.|
 | `country`            | string        | ISO 3166-1 country code for this program. |
+| `enhanced_radiotext` | string        | A RadioText-like text channel with UTF-8 support. Trailing whitespaces are trimmed. |
 | `group`              | string        | Group type for this group. |
 | `has_linkage`        | boolean       | This station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
 | `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `language`           | string        | Language of this program, in English. |
-| `long_ps`            | string        | Longer alternative to PS with UTF-8 support. |
+| `long_ps`            | string        | Longer alternative to PS with UTF-8 support. Trailing whitespaces are trimmed. |
 | `partial_alt_kilohertz` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
 | `partial_long_ps`    | string        | When `--show-partial` is specified, the value of the internal Long PS variable is printed for every 15A group. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
@@ -43,7 +44,7 @@ These fields are locally generated descriptions of the group or stream.
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
 | `pty_name`           | string        | Program type name: A description for the PTY sent as text. |
-| `radiotext`          | string        | A RadioText message of up to 64 characters. |
+| `radiotext`          | string        | A RadioText message of up to 64 characters. Trailing whitespaces are trimmed. |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
 
