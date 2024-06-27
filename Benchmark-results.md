@@ -11,7 +11,7 @@ These results were obtained by running a batch of test MPX recordings through re
 
 ## Noise performance
 
-We measured how redsea 1.0-SNAPSHOT does under noisy conditions on different platforms. We took a recording of a clean MPX and added varying amounts of noise to it. Here, the percentage of correct syndromes received (before error correction) is plotted against an estimate of the signal-to-noise ratio of the RDS subcarrier.
+We measured how redsea 1.0-SNAPSHOT does under noisy conditions on different platforms. We took a recording of a clean MPX and added varying amounts of noise to it. We calculated the power coming through the narrow-band RDS shaping filter and compared it with another filter running 5 kHz higher. Here, the percentage of correct syndromes received (before error correction) is plotted against an estimate of the signal-to-noise ratio of the RDS subcarrier.
 
 ![Syndromes vs. snr](https://oona.windytan.com/blogfiles/syndromes-vs-snr-2.png)
 
