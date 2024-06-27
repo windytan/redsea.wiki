@@ -19,6 +19,17 @@ Note that `rtl_fm` will tune the receiver a bit off-center; this is normal and
 is done to avoid the DC spike. See the [`rtl_fm` FAQ][rtl_fm FAQ] for more about this
 behavior.
 
+### Beautifying the JSON output
+
+You can get tidier json output using `jq`:
+
+    $ rtl_fm ... | redsea | jq
+
+It's also useful for extracting only certain fields, for instance the program
+type:
+
+    $ rtl_fm ... | redsea | jq '.prog_type'
+
 [rtl_fm FAQ]: http://kmkeen.com/rtl-demod-guide/
 
 ## Decoding from AirSpy / HackRF / IQ
