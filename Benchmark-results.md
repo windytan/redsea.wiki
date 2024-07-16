@@ -15,7 +15,7 @@ We measured how redsea 1.0-SNAPSHOT does under noisy conditions on different pla
 
 * took a recording of a clean MPX and added varying amounts of white rand() noise to it.
 * calculated the power coming through the narrow-band RDS shaping filter (signal + noise) and compared it with another filter running 5 kHz higher (noise only, same bandwidth).
-* calculated the signal-to-noise ratio estimate as $SNR_{dB} = 10 \times log_{10}\frac{P_{signal with noise}  - P_{noise only}}{P_{noise only}}$.
+* calculated the signal-to-noise ratio estimate as $\mathit{SNR_{dB}} = 10 \times log_{10}\frac{P_{signal with noise}  - P_{noise only}}{P_{noise only}}  $.
 
 Here, the percentage of correct syndromes received (before error correction) is plotted against the subcarrier's SNR estimate.
 
