@@ -1,4 +1,4 @@
-RDS uses a cyclic code to find synchronization and **detect** the presence of bit errors caused by noise. It is a powerful scheme but will not detect 100% of errors; this is a design tradeoff.
+RDS uses a cyclic code to find synchronization and **detect** the presence of bit errors caused by noise. This enables us to throw away blocks that are known to be erroneous. It is a powerful scheme but will not detect 100% of errors; this is a design tradeoff.
 
 RDS even has the capability to **correct** small bit flips of 1 to 2 bits, so we don't have to reject all erroneous blocks. This enables us to receive more blocks in the presence of noise but, as a tradeoff, will also lead to some more errors getting through.
 
