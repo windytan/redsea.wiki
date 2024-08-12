@@ -9,7 +9,13 @@ In the sample data, there are:
 * 122,968 occurrences of 2A from 308 stations
 * 14 occurrences of 2B from 9 stations
 
-It's pretty safe to say that in practice, RadioText is only transmitted in 2A groups.
+At least Radio Krka in Slovenia is using 2B for RadioText. Interestingly, they set block 3 to all zeroes and don't repeat the PI code:
+
+```
+9423 2800 0000 5052
+9423 2801 0000 494A
+9423 2802 0000 4554
+```
 
 ## Non-standard string termination practices
 
