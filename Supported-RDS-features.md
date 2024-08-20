@@ -13,7 +13,7 @@ These fields are locally generated descriptions of the group or stream.
 | `bler`             | integer       | Block error rate, or the percentage of blocks that had errors before error correction, when `--bler` is specified. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
 | `channel`          | integer       | For multi-channel MPX input, the number of the channel this group was received on (zero-based). |
 | `raw_data`         | string        | Raw group data in hexadecimal format (enable with `-R` or `--show-raw`). |
-| `rx_time`          | string        | Time at decoder (enable with `--timestamp`). |
+| `rx_time`          | string        | Time at decoder (enable with `--timestamp`) – see [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps). |
 
 ## Basic info
 
@@ -25,7 +25,7 @@ These fields are locally generated descriptions of the group or stream.
 | `alt_frequencies_b.` `regional_variants` | array of integers | A regional variant is running on these frequencies. |
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
-| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec.|
+| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec. See [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps).|
 | `country`            | string        | ISO 3166-1 country code for this program. |
 | `enhanced_radiotext` | string        | A RadioText-like text channel with UTF-8 support. Trailing whitespaces are trimmed. |
 | `group`              | string        | Group type for this group. |
