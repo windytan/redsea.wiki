@@ -6,7 +6,7 @@ Some stations transmit a clock time and date signal in group 4A. According to th
 "clock_time":"2008-03-19T09:37:00+01:00"
 ```
 
-However, not all stations follow this standard! There are stations that update the clock almost every second (example: Radio Capital in Italy). This becomes a problem if 4A is then used to update some kind of onboard clock, and it should be taken into consideration.
+However, not all stations follow this standard! There are stations that update the clock almost every second (example: Radio Capital in Italy). This becomes a problem if 4A is then used to update some kind of onboard clock, because `clock_time` can only ever express `:00` seconds. This should be taken into consideration.
 
 Some stations might have their clock set wrong, or it might even be in the wrong year. In this case, you will receive the wrong time. One solution could be to keep a list in the receiver of trusted stations that are known to keep their clock in correct time.
 
