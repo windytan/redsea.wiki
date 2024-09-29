@@ -22,11 +22,12 @@ At least Radio Krka in Slovenia is using 2B for RadioText. Interestingly, they s
 The end of a RadioText string can be signaled with the `0x0D` character. But many stations opt to pad the message up to 64 characters with blank spaces instead. Some use neither.
 
 I have found at least three main methods of conveying the string length that are used in the wild. Out of the 308 stations that transmit RadioText,
-* Method 1: 94 stations make use of the end-of-string character.
-* Method 2: 204 stations pad their messages to 64 characters at least once, not using any end characters.
-* Method 3: Several (how many?) stations end their strings somewhere before 64 characters and use no string terminator.
+* Method A: 94 stations make use of the end-of-string character.
+* Method B: 204 stations pad their messages to 64 characters at least once, not using any end characters.
+* Method A+B hybrid: [Some stations](https://github.com/windytan/redsea/issues/118) use and end-of-string character but add a bunch of empty spaces after it.
+* Method C: Several (how many?) stations end their strings somewhere before 64 characters and use no string terminator.
 
-Because Redsea doesn't have a real-time display it needs to know where the string ends. But we can now deal with all three of these methods. Method 3 is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method 1 and Method 2 can sometimes get cut short and be detected as Method 3.
+Because Redsea doesn't have a real-time display it needs to know where the string ends. We can currently deal with methods A, B, and C. Method C is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method A and Method B can sometimes get cut short and be detected as Method C.
 
 ## Stations evading redsea's decoding powers
 
