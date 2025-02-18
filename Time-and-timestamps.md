@@ -1,5 +1,7 @@
 ## Clock time and date
 
+(Please read this before updating your system clock using `clock_time`!)
+
 Some stations transmit a clock time and date signal in group 4A. According to the standard, it will be transmitted once every minute, so that the UTC minute edge accurately coincides with the end of the 4A group +/- 0.1 seconds. The number of seconds are not transmitted and redsea assumes :00 seconds as per the standard:
 
 ```
