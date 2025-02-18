@@ -2,7 +2,9 @@ FM radio is a noisy medium. RDS uses a cyclic code to find synchronization and *
 
 RDS even has the capability to **correct** small bit flips of 1 to 2 bits, so we don't have to reject all erroneous blocks. This enables us to receive more blocks in the presence of noise but, as a tradeoff, will also lead to some more errors getting through. So it is not perfectly reliable.
 
-If you prefer to see fewer errors in noisy conditions (and also fewer correct blocks) you can, counterintuitively, **disable error correction** with `--no-fec`. This makes redsea always reject instead of correct errors; redsea will 'give up' when it's too noisy. Note that even this is not 100.0% error-free if noise is very bad; more on that below.
+### I want fewer errors!
+
+If you prefer to see fewer errors in noisy conditions (and also *fewer correct blocks*) you can, counterintuitively, **disable error correction** with `--no-fec`. This makes redsea always reject instead of correct errors; redsea will 'give up' when it's too noisy. The log will be full of `----`. Note that even this is not 100.0% error-free if noise is very bad; more on that below.
 
 ## What the literature says
 
