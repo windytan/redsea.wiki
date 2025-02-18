@@ -10,7 +10,7 @@ However, not all stations follow this standard! There are stations that update t
 
 Some stations might have their clock set wrong, or it might even be in the wrong year. In this case, you will receive the wrong time. One solution could be to keep a list in the receiver of trusted stations that are known to keep their clock in correct time.
 
-Also, since RDS is prone to [errors](Error-detection-and-correction) in noisy conditions, this can cause incorrect interpretations of the date code.
+Also, since RDS is prone to [errors](Error-detection-and-correction) in noisy conditions, this can cause incorrect interpretations of the date code. It would make sense to e.g. wait for two consecutive clock_time updates that make sense together, before trusting the time to update a local clock.
 
 ## Rx timestamps
 Using the option `-t` it's possible to timestamp every JSON line up to the precision of 0.01 seconds. The time format is normal C `strftime` but an `%f` character can be used to insert hundredths of seconds: `-t %H:%M:%S.%f` gives `12:34:56.78`.
