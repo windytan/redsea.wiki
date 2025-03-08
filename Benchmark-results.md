@@ -21,6 +21,6 @@ Here, the percentage of correct syndromes received (before error correction) is 
 
 ![Syndromes vs. snr](https://oona.windytan.com/blogfiles/syndromes-vs-snr-2.png)
 
-Platform-dependent differences can already be seen in downmixing results from liquid-dsp. This could be due to `--fast-math` that liquid-dsp enables by default on some platforms like `armv7`.
+On some platforms like `armv7`, liquid-dsp uses `--fast-math` that changes how sine and cosine are calculated. This explains why noise affects reception differently on different platforms.
 
 See [Error detection and correction](https://github.com/windytan/redsea/wiki/Error-detection-and-correction) for more discussion and measurements.
