@@ -36,7 +36,7 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 4. Install the essential packages required to compile all the required components:
 
-        $ pacman -S --noconfirm autoconf automake git mingw-w64-x86_64-libsndfile mingw-w64-x86_64-libiconv mingw-w64-x86_64-meson mingw-w64-x86_64-python3
+        $ pacman -S --noconfirm autoconf automake git make mingw-w64-x86_64-gcc mingw-w64-x86_64-libiconv mingw-w64-x86_64-libsndfile mingw-w64-x86_64-meson mingw-w64-x86_64-nlohmann-json mingw-w64-x86_64-python3
 
 5. Clone [liquid-dsp][liquid-dsp] from Github:
 
