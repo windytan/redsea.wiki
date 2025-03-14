@@ -154,3 +154,14 @@ Transparent data channels can be used to send any kind of freeform data. Some st
 | `transparent_data.` `raw`   | string     | The data in this group as hexadecimal. |
 | `transparent_data.` `full_raw` | string     | When 128 bytes are received contiguously, the channels will be concatenated and printed here. |
 | `transparent_data.` `full_text` | string     | When 128 bytes are received contiguously, the channels be concatenated and printed here (interpreted as radiotext). |
+
+## RFT
+RFT is transferred over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `rft.` `app_name`        | string      | ODA app on this pipe (typically RFT Station logo). |
+| `rft.` `pipe`        | integer      | ID of this pipe (0–31). |
+| `rft.` `toggle`        | integer      | Changes when file contents are changed (0 or 1). |
+| `rft.` `byte_address`        | integer      | Where the bytes from this group go in the file. |
+| `rft.` `file_contents`        | string      | The entire file, base64 encoded. |
+| `rft.` `segment_data`        | list of ints      | List of five bytes that go to the above address in the file. |
