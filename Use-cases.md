@@ -23,12 +23,16 @@ behavior.
 
 You can get tidier json output using `jq`:
 
-    $ rtl_fm ... | redsea | jq
+    $ rtl_fm ... | redsea -r 171k | jq
 
 It's also useful for extracting only certain fields, for instance the program
 type:
 
-    $ rtl_fm ... | redsea | jq '.prog_type'
+    $ rtl_fm ... | redsea -r 171k | jq '.prog_type'
+
+Or you can see which RT+ content-types the station is sending:
+
+    $ rtl_fm ... | redsea -r 171k | grep radiotext_plus | jq '.["radiotext_plus"]["tags"][]["content-type"]'
 
 [rtl_fm FAQ]: http://kmkeen.com/rtl-demod-guide/
 
@@ -103,4 +107,19 @@ This command writes a hex-format outputfile with a timestamp in its file name.
 
     rtl_fm -M fm -l 0 -A std -p 0 -s 171k -g 40 -F 9 $@ | \
       redsea -x -r 171k | tee `head -12l | tail -1l | \
-      cut -d" " -f1`_`date +%F`_`date +%k`-`date +%M`-`date +%S`_$2Hz.spy 
+      cut -d" " -f1`_`date +%F`_`date +%k`-`date +%M`-`date +%S`_$2Hz.spy
+
+## Receiving station logos (redsea 1.2+)
+
+Some stations use RDS 2 to send the station logo.
+
+This command waits for the picture and exits when the first one has been received.
+
+    rtl_fm ... | \
+    redsea --streams -r 171k |\
+      grep file_contents |\
+      head --lines=1 |\
+      jq --raw-output .rft.file_contents |\
+      base64 --decode > rft_file.bin
+
+Use the command `file --extension rft_file.bin` to find out the image format. Rename the file appropriately so you can open it.
