@@ -120,6 +120,7 @@ This command waits for the picture and exits when the first one has been receive
       grep file_contents |\
       head --lines=1 |\
       jq --raw-output .rft.file_contents |\
-      base64 --decode > rft_file.bin
+      base64 --decode > rft_file.bin &&\
+      file --extension file.bin
 
-Use the command `file --extension rft_file.bin` to find out the image format. Rename the file appropriately so you can open it.
+Then rename `file.bin` appropriately so you can open it.
