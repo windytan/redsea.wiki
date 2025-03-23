@@ -14,6 +14,7 @@ These fields are locally generated descriptions of the group or stream.
 | `channel`          | integer       | For multi-channel MPX input, the number of the channel this group was received on (zero-based). |
 | `raw_data`         | string        | Raw group data in hexadecimal format (enable with `-R` or `--show-raw`). |
 | `rx_time`          | string        | Time at decoder (enable with `--timestamp`) – see [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps). |
+| `stream`           | integer       | Which data stream this group was received on (0 to 3). Only if `--streams` was specified. |
 
 ## Basic info
 
