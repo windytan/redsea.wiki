@@ -76,6 +76,10 @@ These will be under the `open_data_app` object.
 | `open_data_app.` `oda_group`      | string | The group type that carries this Open Data Application. |
 | `open_data_app.` `app_name`      | string | A human-readable name for this Open Data Application. |
 | `open_data_app.` `message`      | array of uint16_t | Application-specific data. |
+| `open_data_app.` `non_file_oda_data`      | string | Hex string of RDS2 data in group C. |
+| `open_data_app.` `file_oda_data`      | string | Hex string of RDS2 data in group C. |
+| `open_data_app.` `app_data`      | array of int | In group C |
+| `open_data_app.` `data`      | array of int | In group C |
 
 In case of an unsupported ODA app, raw data is printed in the `unknown_oda` object:
 
@@ -158,11 +162,31 @@ Transparent data channels can be used to send any kind of freeform data. Some st
 
 ## RFT
 RFT is a type of file transfer over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
+
+### Data group
+
 | Name                 | Type          | Description  |
 |:-------------------- |:------------- |:-----        |
-| `rft.` `app_name`        | string      | ODA app on this pipe (typically RFT Station logo). |
-| `rft.` `pipe`        | integer      | ID of this pipe (0–31). |
-| `rft.` `toggle`        | integer      | Changes when file contents are changed (0 or 1). |
-| `rft.` `byte_address`        | integer      | Where the bytes from this group go in the file. |
-| `rft.` `file_contents`        | string      | The entire file, base64 encoded. |
-| `rft.` `segment_data`        | list of ints      | List of five bytes that go to the above address in the file. |
+| `rft.data.` `pipe`        | integer      | ID of this pipe (0–31). |
+| `rft.data.` `toggle`        | integer      | Changes when file contents are changed (0 or 1). |
+| `rft.data.` `byte_address`        | integer      | Where the bytes from this group go in the file. |
+| `rft.data.` `file_contents`        | string      | The entire file, base64 encoded. |
+| `rft.data.` `segment_data`        | list of ints      | List of five bytes that go to the above address in the file. |
+
+### File info group
+
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `rft.file_info.` `version`        | integer      |  |
+| `rft.file_info.` `id`        | integer      |  |
+| `rft.file_info.` `size`        | integer      |  |
+
+
+### CRC info group
+
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `rft.crc_info.` `chunk_crc16`        | integer      |  |
+| `rft.crc_info.` `chunk_address`        | integer      |  |
+| `rft.crc_info.` `crc_mode`        | integer      |  |
+| `rft.file_info.` `has_crc`        | boolean      | |
