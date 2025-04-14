@@ -177,16 +177,16 @@ RFT is a type of file transfer over RDS2 streams that can be enabled with `--str
 
 | Name                 | Type          | Description  |
 |:-------------------- |:------------- |:-----        |
-| `rft.file_info.` `version`        | integer      |  |
-| `rft.file_info.` `id`        | integer      |  |
-| `rft.file_info.` `size`        | integer      |  |
+| `rft.file_info.` `version`        | integer      | Please add description by editing this page |
+| `rft.file_info.` `id`        | integer      | .. |
+| `rft.file_info.` `size`        | integer      | .. |
 
 
 ### CRC info group
 
 | Name                 | Type          | Description  |
 |:-------------------- |:------------- |:-----        |
-| `rft.crc_info.` `chunk_crc16`        | integer      |  |
-| `rft.crc_info.` `chunk_address`        | integer      |  |
-| `rft.crc_info.` `crc_mode`        | integer      |  |
-| `rft.file_info.` `has_crc`        | boolean      | |
+| `rft.crc_info.` `chunk_crc16`        | integer      | .. |
+| `rft.crc_info.` `chunk_address`        | integer      | .. |
+| `rft.crc_info.` `crc_mode`        | integer      | .. |
+| `rft.crc_info.` `has_crc`        | boolean      | .. |
