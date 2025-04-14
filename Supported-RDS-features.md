@@ -157,7 +157,7 @@ Transparent data channels can be used to send any kind of freeform data. Some st
 | `transparent_data.` `full_text` | string     | When 128 bytes are received contiguously, the channels be concatenated and printed here (interpreted as radiotext). |
 
 ## RFT
-RFT is transferred over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
+RFT is a type of file transfer over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
 | Name                 | Type          | Description  |
 |:-------------------- |:------------- |:-----        |
 | `rft.` `app_name`        | string      | ODA app on this pipe (typically RFT Station logo). |
