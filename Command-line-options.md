@@ -24,4 +24,5 @@ If no options are given, the input is assumed to come via stdin as raw 16-bit si
 |----------|----------------|-----------|-------------|
 | -l       | --loctable     | directory | Load a TMC location table from a directory in TMC Exchange format. This option can be specified multiple times to load several location tables. |
 |          | --no-fec       |           | Disable forward error correction; always reject blocks with incorrect syndromes. In noisy conditions, fewer errors will slip through, but also fewer blocks in total. See [wiki](https://github.com/windytan/redsea/wiki/Error-detection-and-correction) for discussion. |
+| -s       | --streams      |           | Decode additional (RDS2) data streams in MPX input. For hex input, these are always decoded if present. |
 | -v       | --version      |           | Print version string and exit.
