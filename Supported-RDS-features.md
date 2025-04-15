@@ -161,6 +161,19 @@ Transparent data channels can be used to send any kind of freeform data. Some st
 ## RFT
 RFT is a type of file transfer over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
 
+Sometimes these lines will get very long and copy-pasting from terminal is not easy. You can use this string
+of commands to save the first file in a pre-recorded signal to disk:
+
+```bash
+redsea --streams -f input_file.wav |\
+  grep file_contents |\
+  head --lines=1 |\
+  jq --raw-output .rft.data.file_contents |\
+  base64 --decode > rft_file.bin
+```
+
+Use the command `file --extension rft_file.bin` to find out the image format. Rename the file appropriately so you can open it.
+
 ### Data group
 
 | Name                 | Type          | Description  |
