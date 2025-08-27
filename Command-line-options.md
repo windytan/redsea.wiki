@@ -3,8 +3,8 @@ If no options are given, the input is assumed to come via stdin as raw 16-bit si
 
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
-| -c       | --channels     | number    | Number of channels in the raw input signal if more than 1. Channels are interleaved streams of samples that are demodulated independently. |
-| -f       | --file         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work; the file will be resampled if necessary. |
+| -c       | --channels     | number    | Number of channels if the input is raw PCM; 1 by default. Channels are interleaved streams of samples that are demodulated independently. |
+| -f       | --file         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work; the file will be resampled if necessary. The number of channels and samplerate are detected automatically. |
 | -i       | --input        | {bits, hex, mpx, tef} | Decode stdin as FORMAT (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info). |
 | -r       | --samplerate   | number    | Set stdin sample frequency in Hz. Will use CPU effort to resample if this differs from 171000 Hz. |
 
