@@ -2,7 +2,7 @@
 
 (Please read this before considering updating your system clock using `clock_time`!)
 
-Some stations transmit a clock time and date signal in group 4A. According to the standard, it will be transmitted once every minute, so that the UTC minute edge accurately coincides with the end of the 4A group +/- 0.1 seconds. The number of seconds are not transmitted and redsea assumes :00 seconds as per the standard:
+Some stations transmit a clock time and date signal in group 4A. According to the standard, it will be transmitted once every minute, so that the UTC minute edge accurately coincides with the end of the 4A group ±0.1 seconds. The number of seconds are not transmitted and redsea assumes :00 seconds as per the standard:
 
 ```
  transmitted in 4A ─────┐           ┌─ transmitted in 4A
@@ -25,7 +25,7 @@ Using the option `-t` (`--timestamp`) it's possible to timestamp every JSON line
 
 The time is system clock time and refers to the moment that the end of the last bit of the group was received. This is the same convention that's used in transmitter timestamps in group 4A, to make these comparable. An effort is made to compensate for buffer delays (internal to redsea) when decoding live MPX, so it should refer to the moment the bit was actually read in.
 
-Note that it takes about 0.09 seconds to transmit one group. By specification, 4A groups are only accurate up to 0.1 seconds.
+Note that it takes about 0.09 seconds to transmit one group. By specification, 4A groups are only accurate up to ±0.1 seconds.
 
 If there are large buffers between the radio and redsea, these cannot be compensated for, and the timestamp will lag behind.
 
