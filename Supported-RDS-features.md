@@ -13,6 +13,7 @@ These fields are locally generated descriptions of the group or stream.
 | `raw_data`         | string        | Raw group data in hexadecimal format (enable with `-R` or `--show-raw`). |
 | `rx_time`          | string        | Time at decoder (enable with `--timestamp`) – see [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps). |
 | `stream`           | integer       | Which data stream this group was received on (0 to 3). Only if `--streams` was specified. |
+| `time_offset`      | real number   | (v1.3+) The position of the first bit of each group in the input file, in seconds (enable with `--time-offset`) – see [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps). |
 
 ## Basic info
 
