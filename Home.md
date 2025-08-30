@@ -16,6 +16,6 @@ And some discussion on Redsea internals:
 
 * [Benchmark results](Benchmark-results)
 * [RDS clock recovery from pilot tone?](RDS-clock-recovery-from-pilot-tone%3F)
-* [Rx timestamps](Rx-timestamps)
+* [Time and timestamps](Time-and-timestamps)
 * [Some RadioText research](Some-RadioText-research)
 * [Error detection and correction](Error-detection-and-correction)
