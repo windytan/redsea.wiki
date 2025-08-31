@@ -32,6 +32,8 @@ If there are large buffers between the radio and redsea, these cannot be compens
 ## File offset times
 With `--time-offset`, redsea (since v1.3) marks every group with its offset in the input MPX file or sample stream. More specifically, it prints the number of seconds from the beginning of the file until sampling the first bit in each group. This works for both JSON and hex output; in the JSON output, the field is called `time_offset`.
 
+![Position of the time offset](https://oona.windytan.com/blogfiles/time_offset.png)
+
 Some caveats:
 * These are not directly comparable with the rx timestamps, because due to the way the standard is written, those refer to the *last* bit. There is a 103 / 1187.5 = 0.08674 second difference between the first and last bit.
 * Even though the JSON library prints a great number of decimals, the granularity is 171 kHz (±6 μs). They are tested to be accurate to around ±800 μs, compared to the actual bits in the waveform.
