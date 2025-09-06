@@ -9,7 +9,7 @@ In the sample data, there are:
 * 122,968 occurrences of 2A from 308 stations
 * 14 occurrences of 2B from 9 stations
 
-At least Radio Krka in Slovenia is using 2B for RadioText. Interestingly, they set block 3 to all zeroes and don't repeat the PI code:
+So it's almost entirely 2A. But at least Radio Krka in Slovenia is using 2B for RadioText. Interestingly, they set block 3 to all zeroes and don't repeat the PI code:
 
 ```
 9423 2800 0000 5052
@@ -17,9 +17,9 @@ At least Radio Krka in Slovenia is using 2B for RadioText. Interestingly, they s
 9423 2802 0000 4554
 ```
 
-## Non-standard string termination practices
+## The string length problem
 
-Because Redsea doesn't have a real-time display it needs to know the length of strings before displaying them. The end or length of a RadioText string can be signaled with the `0x0D` character. But many stations opt to pad the message up to 64 characters with blank spaces instead. Some use neither.
+Because Redsea is designed to only print "complete" messages it needs to know the intended length of strings. There's no reliable way to signal this in RDS. The maximum length of a RadioText string is 64 characters, but it can be cut shorter with a `0x0D` character. Many stations fill up the rest of the 64 characters with empty spaces. Some stations stop sending text when the string ends but don't put a `0x0D` character there.
 
 I have found at least three main methods of conveying the string length that are used in the wild. Out of the 308 stations that transmit RadioText,
 * Method A: 94 stations make use of the end-of-string character.
@@ -27,7 +27,9 @@ I have found at least three main methods of conveying the string length that are
 * Method A+B hybrid: [Some stations](https://github.com/windytan/redsea/issues/118) use and end-of-string character but add a bunch of empty spaces after it.
 * Method C: Several (how many?) stations end their strings somewhere before 64 characters and use no string terminator.
 
-We can currently deal with methods A, B, and C. Method C is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method A and Method B can sometimes get cut short and be detected as Method C.
+We can currently deal with methods A, B, and C, but not method A+B. Method C is the hardest one to detect, and it will cause some false positives; in noisy conditions, messages from stations using Method A and Method B can sometimes get cut short and be detected as Method C.
+
+If you want to help develop support for the remaining RadioText method, there are already test cases written to get things started (that currently are allowed to fail); see [CONTRIBUTING.md](https://github.com/windytan/redsea/blob/master/CONTRIBUTING.md#how-to-build-and-run-the-tests).
 
 ## Stations evading redsea's decoding powers
 
