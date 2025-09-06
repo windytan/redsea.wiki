@@ -16,7 +16,7 @@ If no options are given, the input is assumed to come via stdin as raw 16-bit si
 | `-p`       | `--show-partial` |           | Print multi-group data such as PS names, RadioText, and alternative frequencies as soon as it arrives, even if not fully received. Useful for real-time displays or noisy conditions. Data is in partial_{ps,radiotext,alt_kilohertz} |
 | `-R`       | `--show-raw`     |           | Show raw group data as hex in the JSON stream. |
 | `-t`       | `--timestamp`    | format string | Add [time of decoding](https://github.com/windytan/redsea/wiki/Time-and-timestamps) to JSON or hex groups; see `man strftime` for formatting options (or try "%c"). |
-|            | `--time-offset`  |           | (v1.3+) Add the stream (file) position, in seconds, to each group. It works only for MPX input and represents the number of seconds from the beginning of the file until sampling the first bit of each group. | 
+|            | `--time-from-start`  |           | (v1.3+) Add the stream (file) position, in seconds, to each group. It works only for MPX input and represents the number of seconds from the beginning of the file until sampling the first bit of each group. See [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps) | 
 | `-u`       | `--rbds`         |           | RBDS (USA/Canada) mode; use North American program type names and "back-calculate" the station's call sign from its PI code. Note that this calculation gives an incorrect call sign for most stations that transmit TMC; and that the calculation does not make sense outside North America. |
 | `-x`       | `--output-hex`   |           | Output hex groups in the RDS Spy format, suppressing JSON output.|
 
