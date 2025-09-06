@@ -5,7 +5,10 @@ If no options are given, the input is assumed to come via stdin as raw 16-bit si
 |----------|----------------|-----------|-------------|
 | `-c`       | `--channels`     | number    | Number of channels if the input is raw PCM; 1 by default. Channels are interleaved streams of samples that are demodulated independently. |
 | `-f`       | `--file`         | file name | Use an audio file as MPX input. All formats readable by libsndfile should work; the file will be resampled if necessary. The input format, number of channels, and samplerate are detected automatically. |
-| `-i`       | `--input`        | {bits, hex, mpx, tef} | Format of the stdin input (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info):<br>• `bits`: ASCII binary format (0100010110101...). These should be the raw bits after delta decoding.<br>• `hex`: RDS Spy compatible hex input (timestamps are ignored).<br>• `mpx`: FM broadcast multiplex signal as raw PCM.<br>• `tef`: Serial data from the TEF6686 tuner. |
+| `-i`       | `--input`        | {bits, hex, mpx, tef} | Format of the stdin input (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info):<br>• `bits`: ASCII binary format (0100010110101...). These should be the raw bits after delta decoding.<br>• `hex`: RDS Spy compatible hex input (timestamps are ignored).<br>• `mpx`: FM broadcast multiplex signal as raw PCM.<br>• `tef`: Serial data from the TEF6686 tuner.
+
+You don't need to specify this for `-f`.
+|
 | `-r`       | `--samplerate`   | number    | Set stdin sample frequency in Hz. Will use CPU effort to resample if this differs from 171000 Hz. |
 
 # Output options
