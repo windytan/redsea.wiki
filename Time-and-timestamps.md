@@ -2,6 +2,8 @@
 
 (Please read this before considering updating your system clock using `clock_time`!)
 
+### Ideally...
+
 Some stations transmit a clock time and date signal in group 4A. According to the standard, it will be transmitted once every minute, so that the UTC minute edge accurately coincides with the end of the 4A group ±0.1 seconds. The number of seconds are not transmitted and redsea assumes :00 seconds as per the standard:
 
 ```
@@ -14,6 +16,8 @@ Some stations transmit a clock time and date signal in group 4A. According to th
                                └── added by redsea
 ```
 
+### In practice...
+
 However, *not all stations* follow this standard! There are stations that update the clock almost every second (example: Radio Capital in Italy). Because 4A can't encode seconds, this becomes a problem if `clock_time` is then used to update some kind of onboard clock. 00 seconds is always assumed by redsea, which can cause abrupt jumps in the clock time. This should be taken into consideration.
 
 Some stations are known to have their *clock set wrong*, or it might even be in the wrong year. In this case of course, you will receive the wrong time. One solution could be to keep a list in the receiver of trusted stations that are known to keep their clock in correct time.
@@ -23,7 +27,7 @@ Also, since RDS is prone to [errors](Error-detection-and-correction) in noisy co
 ## Rx timestamps
 Using the option `-t` (`--timestamp`) it's possible to timestamp every JSON line up to the precision of 0.01 seconds. The time format is normal C `strftime` but an `%f` character can be used to insert hundredths of seconds: `-t %H:%M:%S.%f` gives `12:34:56.78`.
 
-The time is system clock time and refers to the moment that the end of the last bit of the group was received. This is the same convention that's used in transmitter timestamps in group 4A, to make these comparable. We tried to compensate for buffer delays (internal to redsea) when decoding live MPX, so it should refer to the moment the bit was actually read in, and not when it was printed to the terminal.
+Unlike the 4A clock_time above, this is the local system's time. It refers to the moment that the end of the last bit of the group was received. This is the same convention that's used in transmitter timestamps in group 4A, to make it possible to compare the radio station's clock to the system clock. We tried to compensate for buffer delays (internal to redsea) when decoding live MPX, so it should refer to the moment the bit was actually read in, and not when it was printed to the terminal.
 
 Note that it takes about 0.09 seconds to transmit one group. By specification, 4A groups are only accurate up to ±0.1 seconds.
 
