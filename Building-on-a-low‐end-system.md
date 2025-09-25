@@ -20,7 +20,7 @@ Edit the swap settings:
 sudo nano /etc/dphys-swapfile
 ```
 
-Change the CONF_SWAPSIZE to 2048. Then stop and start the service:
+Change the `CONF_SWAPSIZE` to 2048. Then stop and start the service:
 
 ```bash
 sudo /etc/init.d/dphys-swapfile stop
