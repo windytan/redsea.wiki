@@ -1,5 +1,7 @@
 # Linux & macOS
 
+(We have a dedicated page for [[building on a low-end system]].)
+
 To fetch and compile Redsea from source you will need git, the [liquid-dsp][liquid-dsp] library, meson, and libsndfile. On macOS (OSX) you will also need XCode command-line tools (`xcode-select --install`).
 
 1. Clone the repository (unless you downloaded a release zip file, in which case git is not needed):
@@ -9,7 +11,7 @@ To fetch and compile Redsea from source you will need git, the [liquid-dsp][liqu
 
 2. Compile redsea:
 
-        $ meson setup build && cd build && meson compile
+        $ meson setup build && cd build && taskset -c 0 meson compile
 
 It is also simple to later pull the latest updates and recompile:
 
