@@ -10,6 +10,8 @@ As a workaround, you can use this command to compile with only a single core:
 taskset -c 0 meson compile
 ```
 
+This will also make your computer draw less current and help avoid undervoltage issues.
+
 ## Increase the swap size
 
 Swapping takes part of the RasPi SD card and uses it as an extension of the RAM.
