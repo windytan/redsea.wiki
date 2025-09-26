@@ -31,4 +31,4 @@ This will also make your computer draw less current and help avoid undervoltage 
 
 ## Cross-compile
 
-Optionally, you can also cross-compile, i.e. use a faster computer to build the software and then just transfer the binary to the Raspberry Pi. It's more complicated and involves quite a bit of setting up. For instance, you'll need to find a cross-compilation toolchain for the target system of your choice. Meson [supports](https://mesonbuild.com/Cross-compilation.html) cross-compilation.
+Another option is to cross-compile, i.e. use a faster computer to build the software and then just transfer the binary to the Raspberry Pi. It's more complicated and involves quite a bit of setting up. For instance, you'll need to find a cross-compilation toolchain for the target system of your choice. Meson [supports](https://mesonbuild.com/Cross-compilation.html) cross-compilation.
