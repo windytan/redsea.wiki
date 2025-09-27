@@ -18,7 +18,7 @@ Some stations transmit a clock time and date signal in group 4A. According to th
 
 ### In practice...
 
-However, *not all stations* follow this standard! There are stations that update the clock almost every second (example: Radio Capital in Italy). Because 4A can't encode seconds, this becomes a problem if `clock_time` is then used to update some kind of onboard clock. 00 seconds is always assumed by redsea, which can cause abrupt jumps in the clock time. This should be taken into consideration.
+However, *not all stations* follow this standard! There are stations that update the clock almost every second (example: Radio Capital in Italy). And RDS 4A doesn't contain the seconds information. 00 seconds is always assumed by redsea, which can cause abrupt jumps in the clock time if it's used to update a local clock. This should be taken into consideration.
 
 Some stations are known to have their *clock set wrong*, or it might even be in the wrong year. In this case of course, you will receive the wrong time. One solution could be to keep a list in the receiver of trusted stations that are known to keep their clock in correct time.
 
