@@ -31,6 +31,10 @@ taskset -c 0 meson compile
 
 This will also make your computer draw less current and help avoid undervoltage issues.
 
+## Close the graphical desktop
+
+If possible, exiting the graphical desktop and compiling in the text-only "console" mode leaves a lot more memory for the compiler.
+
 ## Cross-compile
 
 Another option is to cross-compile, i.e. use a faster computer to build the software and then just transfer the binary to the Raspberry Pi. It's more complicated and involves quite a bit of setting up. For instance, you'll need to find a cross-compilation toolchain for the target system of your choice. Meson [supports](https://mesonbuild.com/Cross-compilation.html) cross-compilation.
