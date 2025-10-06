@@ -4,6 +4,8 @@ Compiling and linking C++ code – also known as building – takes a lot of com
 
 Swapping uses part of the RasPi SD card as extra RAM. By default, the swap size might be too small.
 
+### If you have the dphys-swapfile service
+
 Edit the swap settings:
 
 ```bash
