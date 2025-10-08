@@ -1,5 +1,13 @@
 Compiling and linking C++ code – also known as building – takes a lot of computer resources. These tricks can help you compile redsea on a low-end system like the Raspberry Pi 3 or 4.
 
+## Limit the number of build threads
+
+By default, the compilation is parallel. This isn't suitable for systems with low RAM. Add the `-j1` option to limit the number of compiler processes:
+
+```bash
+meson compile -j1
+```
+
 ## Increase the swap size
 
 Swapping uses part of the RasPi SD card as extra RAM. By default, the swap size might be too small.
@@ -17,16 +25,6 @@ Change the `CONF_SWAPSIZE` to 2048. Then stop and start the service:
 ```bash
 sudo /etc/init.d/dphys-swapfile stop
 sudo /etc/init.d/dphys-swapfile start
-```
-
-## Limit the number of build threads
-
-The `ninja` build system, used by `meson`, is unfortunately not designed for computers with *many CPU cores* but *little RAM*. It tries to use every core to the fullest and will easily fill up the memory. ([ninja#1441](https://github.com/ninja-build/ninja/issues/1441))
-
-As a workaround, you can use this command to compile with only a single core:
-
-```bash
-taskset -c 0 meson compile
 ```
 
 This will also make your computer draw less current and help avoid undervoltage issues.
