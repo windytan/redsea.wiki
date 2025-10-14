@@ -7,6 +7,7 @@ The idea of redsea is to be something of a logger or a converter. The main probl
 This wiki contains information that goes past the readme, namely:
 
 * [Installation](Installation)
+* [Building on a low-end system](Building-on-a-low‐end-system)
 * [Command line options](Command-line-options)
 * [Input formats](Input-formats)
 * [Supported RDS features](Supported-RDS-features)
