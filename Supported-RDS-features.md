@@ -19,36 +19,67 @@ These fields are locally generated descriptions of the group or stream.
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
+| `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
+| `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
+| `group`              | string        | Group type for this group. |
+| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group. If a spurious error corrupts the PI code a cached version will be used. Use `--show-raw` to see the original data. |
+| `prog_type`          | string        | Type of programming running at the moment on this station. |
+| `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
+
+## Group 0A, 0B
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
 | `alt_frequencies_a`  | array of integers | Alternative frequencies for this program (kHz,  method A). |
 | `alt_frequencies_b.` `tuned_frequency`  | integer | Tuned frequency (kHz) that this alternative frequency list is for. |
 | `alt_frequencies_b.` `same_programme`   | array of integers | These stations broadcast the same programme. |
 | `alt_frequencies_b.` `regional_variants` | array of integers | A regional variant is running on these frequencies. |
-| `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
-| `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
-| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec. See [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps).|
-| `country`            | string        | ISO 3166-1 country code for this program. |
-| `enhanced_radiotext` | string        | A RadioText-like text channel with UTF-8 support. Trailing whitespaces are trimmed. |
-| `group`              | string        | Group type for this group. |
-| `has_linkage`        | boolean       | This station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) |
-| `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
-| `language`           | string        | Language of this program, in English. |
-| `long_ps`            | string        | Longer alternative to PS with UTF-8 support. Trailing whitespaces are trimmed. |
-| `partial_alt_kilohertz` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
-| `partial_long_ps`    | string        | When `--show-partial` is specified, the value of the internal Long PS variable is printed for every 15A group. |
+| `partial_alt_frequencies` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
-| `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
-| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group. If a spurious error corrupts the PI code a cached version will be used. Use `--show-raw` to see the original data. |
-| `prog_item_number`   | integer       | A numeric identifier for the currently running program. |
-| `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`). |
-| `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
-| `pty_name`           | string        | Program type name: A description for the PTY sent as text. |
-| `radiotext`          | string        | A RadioText message of up to 64 characters. Trailing whitespaces are trimmed. |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
-| `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
 
-## Other Networks (EON) info
+## Group 1A, 1B
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `country`            | string        | ISO 3166-1 country code for this program. |
+| `has_linkage`        | boolean       | This station is currently broadcasting a common program with other stations identified by EON PI. (This is the Linkage Actuator bit.) <br><strong>Removed</strong> in recent versions of the RDS standard. Some stations may use this for other purposes now. |
+| `in_house_data`      | array of uint16_t | The contents of these bits are defined by the operator. |
+| `language`           | string        | Language of this program, in English. <br><strong>Removed</strong> in recent versions of the RDS standard. Some stations may use this for other purposes now. |
+| `prog_item_number`   | integer       | A numeric identifier for the currently running program. <br><strong>Removed</strong> in recent versions of the RDS standard. Some stations may use this for other purposes now. |
+| `prog_item_started`  | object        | The Program Item number decoded as its starting time with day of the month (`day`) and 24-hour time of day (`time`).<br><strong>Removed</strong> in recent versions of the RDS standard. Some stations may use this for other purposes now. |
+
+## Group 2A, 2B
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `radiotext`          | string        | A RadioText message of up to 64 characters. Trailing whitespaces are trimmed. |
+| `enhanced_radiotext` | string        | A RadioText-like text channel with UTF-8 support. Trailing whitespaces are trimmed. |
+| `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
+
+## Group 4A
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `clock_time`         | string        | Date and time at the transmitter, formatted to RFC 3339. If present, this field is sent once at every minute edge, +/- 0.1 sec. See [Time and timestamps](https://github.com/windytan/redsea/wiki/Time-and-timestamps).|
+
+
+## Group 5A, 5B
+Transparent data channels can be used to send any kind of freeform data. Some stations appear to treat the "channels" as addresses to a long string of text, so this interpretation is used here, too.
+| Name                 | Type          | Description  |
+|:-------------------- |:------------- |:-----        |
+| `transparent_data.` `address`        | integer      | Address of this channel (0–31). |
+| `transparent_data.` `as_text` | string     | The data in this group as text. |
+| `transparent_data.` `raw`   | string     | The data in this group as hexadecimal. |
+| `transparent_data.` `full_raw` | string     | When 128 bytes are received contiguously, the channels will be concatenated and printed here. |
+| `transparent_data.` `full_text` | string     | When 128 bytes are received contiguously, the channels be concatenated and printed here (interpreted as radiotext). |
+
+## Group 10A
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `pty_name`           | string        | Program type name: A description for the PTY sent as text. |
+
+## Group 14A
 
 Some stations transmit information about programmes on other channels. This will be under the `other_network` object in group 14A.
 
@@ -65,6 +96,13 @@ Some stations transmit information about programmes on other channels. This will
 | `other_network.` `prog_type`          | string        | Type of programming running at the moment on the other station. |
 | `other_network.` `ps`                 | string        | Program Service name; an 8-character identifier for the other station. |
 | `other_network.` `ta`                 | boolean       | Traffic Announcement flag. A traffic announcement is currently being broadcast on the other station. | 
+
+## Group 15A
+
+| Name               | Type          | Description  |
+|:------------------ |:------------- |:----- |
+| `long_ps`            | string        | Longer alternative to PS with UTF-8 support. Trailing whitespaces are trimmed. |
+| `partial_long_ps`    | string        | When `--show-partial` is specified, the value of the internal Long PS variable is printed for every 15A group. |
 
 ## ODA info
 
@@ -148,16 +186,6 @@ Redsea does not have a safety classification of any kind and should never be use
 | `dab.` `channel`     | string      |  |
 | `dab.` `kilohertz`   | integer     |  |
 | `dab.` `mode`        | string      |    |
-
-## Transparent data channels
-Transparent data channels can be used to send any kind of freeform data. Some stations appear to treat the "channels" as addresses to a long string of text, so this interpretation is used here, too.
-| Name                 | Type          | Description  |
-|:-------------------- |:------------- |:-----        |
-| `transparent_data.` `address`        | integer      | Address of this channel (0–31). |
-| `transparent_data.` `as_text` | string     | The data in this group as text. |
-| `transparent_data.` `raw`   | string     | The data in this group as hexadecimal. |
-| `transparent_data.` `full_raw` | string     | When 128 bytes are received contiguously, the channels will be concatenated and printed here. |
-| `transparent_data.` `full_text` | string     | When 128 bytes are received contiguously, the channels be concatenated and printed here (interpreted as radiotext). |
 
 ## RFT
 RFT is a type of file transfer over RDS2 streams that can be enabled with `--streams`. A typical RFT application is sending the station logo as an image.
