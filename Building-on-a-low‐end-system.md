@@ -8,6 +8,8 @@ By default, the compilation is parallel. This isn't suitable for systems with lo
 meson compile -j1
 ```
 
+This will also make your computer draw less current and help avoid undervoltage issues.
+
 ## Increase the swap size
 
 Swapping uses part of the RasPi SD card as extra RAM. By default, the swap size might be too small.
@@ -26,8 +28,6 @@ Change the `CONF_SWAPSIZE` to 2048. Then stop and start the service:
 sudo /etc/init.d/dphys-swapfile stop
 sudo /etc/init.d/dphys-swapfile start
 ```
-
-This will also make your computer draw less current and help avoid undervoltage issues.
 
 ## Close the graphical desktop
 
