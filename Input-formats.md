@@ -24,7 +24,7 @@ MPX can also be read from a WAV file (or any other format supported by libsndfil
 
 ## Hex groups
 
-Redsea can read demodulated RDS data in the hex format created by RDS Spy. This format has one RDS group per line written as ASCII hexadecimals. Each line must start with the group; space characters are ignored. Bad blocks must be replaced by ----. Lines shorter than 16 characters are ignored. Lines can also contain the RDS Spy timestamp information or any other comments, since everything following the group is ignored.
+Redsea can read demodulated RDS data in the hex format created by RDS Spy. This format has one RDS group per line written as ASCII hexadecimals. These lines must be in the order they were received. Each line must start with the group; space characters are ignored. Bad blocks must be replaced by ----. Lines shorter than 16 characters are ignored. Lines can also contain the RDS Spy timestamp information or any other comments, since everything following the group is ignored.
 
     $ redsea --input hex
     6403 0440 CB41 594C
