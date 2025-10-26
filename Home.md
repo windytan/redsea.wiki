@@ -10,7 +10,7 @@ This wiki contains information that goes past the readme, namely:
 * [Building on a low-end system](Building-on-a-low‐end-system)
 * [Command line options](Command-line-options)
 * [Input formats](Input-formats)
-* [Supported RDS features](Supported-RDS-features)
+* [Supported RDS features](Supported-RDS-features) (and JSON format description)
 * [Use cases](Use-cases)
 
 And some discussion on Redsea internals:
