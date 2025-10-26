@@ -10,7 +10,7 @@ You should at least set the sample rate with `-r <rate_hz>`.
 
 MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis. In many SDR programs this is called the NFM mode. It looks like this:
 
-![MPX spectrum](http://oona.windytan.com/blogfiles/mpx2.png)
+![MPX spectrum](http://oona.windytan.com/blogfiles/mpx3.png)
 
 A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally. The rate can't be lower than 128,000 Hz though.
 
