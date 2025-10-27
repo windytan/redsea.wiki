@@ -1,3 +1,16 @@
+Redsea can read RDS signals in many ways -
+
+Via stdin:
+
+* `--input mpx`: raw PCM FM multiplex (default)
+* `--input hex`: RDS Spy hex format
+* `--input bits`: ASCII bits
+* `--input tef`: TEF6686 serial data
+
+Or from a file:
+
+* `-f <file>`: MPX from any audio file supported by libsndfile
+
 ## Raw PCM FM multiplex (MPX)
 
 FM multiplex as [raw PCM](https://en.wikipedia.org/wiki/Raw_audio_format) is the default input format if no command-line option is given. It gets read via stdin.
@@ -8,29 +21,38 @@ FM multiplex as [raw PCM](https://en.wikipedia.org/wiki/Raw_audio_format) is the
 
 You should at least set the sample rate with `-r <rate_hz>`.
 
-MPX refers to a demodulated FM multiplex signal at baseband, with its possible stereo subcarrier at 38 kHz and RDS at 56 kHz. You can obtain an MPX signal by demodulating an FM station without stereo decoding and de-emphasis. In many SDR programs this is called the NFM mode. It looks like this:
+MPX means a demodulated FM multiplex signal at baseband, with its RDS subcarrier at 56 kHz. You can get an MPX signal by demodulating a radio station in "NFM mode", without stereo decoding and de-emphasis. It looks like this:
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx3.png)
 
 A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally. The rate can't be lower than 128,000 Hz though.
 
-### Multi-channel input
-
-Multiple stations can be decoded simultaneously using multi-channel MPX input, specified with `--channels`. This format consists of multi-channel _frames_; a frame is a block of samples, one sample for each channel. Each channel is demodulated independently and this is indicated in the output JSON stream with the `channel` field.
-
 ### Audio file input
 
-MPX can also be read from a WAV file (or any other format supported by libsndfile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
+MPX can also be read from a [WAV](https://en.wikipedia.org/wiki/WAV) file (or FLAC, any other format supported by libsndfile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
+
+Note that even though a WAV file can contain PCM samples (and may accidentally work via stdin) it is a different format and contains a header.
+
+### Multi-channel input
+
+Multiple stations can be decoded simultaneously using multi-channel MPX input, specified with `--channels`. This format consists of multi-channel _frames_; a frame is a block of samples, one sample for each channel. Each channel is demodulated independently and a `channel` field is added into the JSON output.
+
+    frame0      frame2
+    C0C1C2C0C1C2C0C1C2....
+          frame1
+
+If your WAV has multiple channels, multi-channel decoding gets activated automatically.
 
 ## Hex groups
 
-Redsea can read demodulated RDS data in the hex format created by RDS Spy. This format has:
+Redsea can read demodulated RDS data in the hex format created by RDS Spy. These files often
+have the extension `.spy` or `.rds`. This format has:
 * One RDS group per line written as ASCII hexadecimals (without the checkword bits).
 * These lines must be in the order they were received.
 * Each line must start with the group; space characters are ignored.
-* Bad blocks must be replaced by ----.
+* Bad blocks must be replaced by `----`.
 * Lines shorter than 16 characters are ignored.
-* Lines can also contain the RDS Spy timestamp information or any other comments, since everything following the group is ignored.
+* Any text following the group (comments, timestamps, ...) is ignored.
 
 Example:
 
@@ -55,7 +77,7 @@ Example:
 
 ## ASCII bits
 
-The ASCII bits input can be useful if you are bit-banging an RDS decoder chip, for instance. It's very simple; just the delta-decoded raw RDS data as a stream of ASCII '0's and '1's. All other characters like spaces and line feeds are ignored.
+The ASCII bits input is very simple; just the raw RDS data as a stream of ASCII '0's and '1's. All other characters like spaces and line feeds are ignored.
 
     $ redsea --input bits
    
