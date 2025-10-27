@@ -1,5 +1,5 @@
 # Input options
-If no options are given, the input is assumed to come via stdin as raw 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
+If no options are given, redsea expected an FM multiplex signal via stdin as raw 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
 
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
