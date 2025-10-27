@@ -1,5 +1,5 @@
 # Input options
-If no options are given, the input is assumed to come via stdin as raw 16-bit signed-integer PCM at 171 kHz. 
+If no options are given, the input is assumed to come via stdin as raw 16-bit signed-integer PCM at 171 kHz; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
 
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
