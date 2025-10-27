@@ -1,6 +1,6 @@
-## Raw multiplex (MPX)
+## Raw PCM multiplex (MPX)
 
-Raw MPX is the default input format if no command-line option is given. It gets read via stdin.
+Raw PCM MPX is the default input format if no command-line option is given. It gets read via stdin.
 
 * format: PCM (no headers)
 * encoding: signed 16-bit little-endian
