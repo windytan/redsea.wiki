@@ -1,5 +1,7 @@
 See also: [Input formats](https://github.com/windytan/redsea/wiki/Input-formats)
 
+Note that you can exit Redsea in all of these cases using Ctrl+C.
+
 ## Live decoding from RTL-SDR
 
 To use Redsea with RTL-SDR you will need to first install the `rtl-sdr` package.
