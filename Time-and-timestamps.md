@@ -25,9 +25,9 @@ Some stations are known to have their *clock set wrong*, or it might even be in 
 Also, since RDS is prone to [errors](Error-detection-and-correction) in noisy conditions, this can cause incorrect interpretations of the date code. It would make sense to e.g. wait for two consecutive clock_time updates that make sense together, before trusting the time to update a local clock. A bit error will likely cause a huge jump in the time, rather than a shift of a minute or two.
 
 ## Rx timestamps
-Using the option `-t` (`--timestamp`) it's possible to timestamp every JSON line up to the precision of 0.01 seconds. The time format is normal C `strftime` but an `%f` character can be used to insert hundredths of seconds: `-t %H:%M:%S.%f` gives `12:34:56.78`.
+Using the option `-t` (`--timestamp`) it's possible to timestamp every output line with the local system time up to the precision of 0.01 seconds. The time format is normal C `strftime` but an `%f` character can be used to insert hundredths of seconds: `-t %H:%M:%S.%f` gives `12:34:56.78`. It works for both JSON and hex output.
 
-Unlike the 4A clock_time above, this is the local system's time. It refers to the moment that the end of the last bit of the group was received. This is the same convention that's used in transmitter timestamps in group 4A, to make it possible to compare the radio station's clock to the system clock. We tried to compensate for buffer delays (internal to redsea) when decoding live MPX, so it should refer to the moment the bit was actually read in, and not when it was printed to the terminal.
+Unlike the 4A clock_time above, this is the local system's time. It refers to the moment that the end of the last bit of the group was received. This is the same convention that's used in transmitter timestamps in group 4A, to make it possible to compare the radio station's clock to the system clock. We tried to compensate for buffer delays (internal to redsea) when decoding live MPX, so it should refer to the moment the bit was actually read in, and not when it was printed to the output.
 
 Note that it takes about 0.09 seconds to transmit one group. By specification, 4A groups are only accurate up to ±0.1 seconds.
 
@@ -41,5 +41,6 @@ It refers to the center of the first biphase symbol:
 ![Position of the time offset](https://oona.windytan.com/blogfiles/time_offset.png)
 
 Some caveats:
+* If you're using the raw PCM input, make sure your radio program doesn't add any headers (WAV, ...) in the sample stream. These could shift the timestamps in an unpredictable way. For pipe input with headers use `-f -` instead.
 * Even though the JSON library prints a great number of decimals, the granularity is ~7 kHz (±0.14 ms). The timestamps are *not* high-resolution enough for e.g. validating the symbol phase shift between RDS2 data-streams.
 * This is currently based on a 32-bit sample counter that overflows at around 8 hours (~25 000 seconds).
