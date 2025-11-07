@@ -1,13 +1,33 @@
-## CPU usage
+## Decoding speed
+These results were obtained by running test recordings through redsea. The output is piped to /dev/null so that the terminal wouldn't bottleneck it. The data is read from an SSD.
 
-These results were obtained by running a batch of test MPX recordings through redsea at a real-time speed on different platforms.
+Radio stations transmit only 11.42 RDS1 groups per second. If redsea can be faster than this it can decode in real time. Ideally, it should be a lot faster to leave room for other processes.
 
-| Computer         | CPU           | Redsea version | % CPU   |
-|:-----------------|---------------|----------------|---------|
-| Raspberry Pi     | 700 MHz ARMv6 | 0.17.0         | 40–45 % |
-| Raspberry Pi 3B  | ARMv7         | 1.0-SNAPSHOT   | 5–11 %  |
-| 2013 Macbook Pro | 2.8 GHz i7    | 0.17.0         | 0.6 %   |
-| 2021 Macbook Pro | M1 Pro        | 1.0-SNAPSHOT   | 1.1 %   |
+### MPX to JSON (RDS1, 171 kHz)
+
+| Computer               | CPU           | Redsea version | groups/sec |
+|:-----------------------|---------------|----------------|------------|
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***146***  |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***2564*** |
+
+```bash
+# commands used
+time ./build/redsea -f /data/mpx/viker.wav --output hex >/dev/null
+soxi -D /data/mpx/viker.wav
+```
+
+
+### Hex to JSON
+| Computer               | CPU           | Redsea version | groups/sec    |
+|:-----------------------|---------------|----------------|---------------|
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***25.6 k***  |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***257.9 k*** |
+
+```bash
+# commands used
+time ./build/redsea --input hex < /data/hex/d311_d318.spy > /dev/null`
+wc -l /data/hex/d311_d318.spy
+```
 
 ## Noise performance
 
