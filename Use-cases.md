@@ -75,12 +75,10 @@ If your sound card supports recording at high sample rates (192 kHz) you
 can also decode the MPX output of an FM tuner or RDS encoder, for instance
 with this `sox` command:
 
-    rec -t .s16 -r 171k -c 1 - | redsea -r 171k
+    rec -t .s16 -r 192k -c 1 - | redsea -r 192k
 
-If this doesn't work, try higher sample rates, especially 192 kHz.
-
-By default, the raw MPX input is assumed to be 16-bit signed-integer
-single-channel samples at 171 kHz.
+The raw PCM MPX input is assumed to be 16-bit signed-integer (`.s16`)
+single-channel (`-c 1`) samples.
 
 ## Listening while decoding live
 
