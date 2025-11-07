@@ -10,12 +10,6 @@ Radio stations transmit only 11.42 RDS1 groups per second. If redsea can be fast
 | Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***146***  |
 | Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***2564*** |
 
-```bash
-# commands used
-time ./build/redsea -f /data/mpx/viker.wav --output hex >/dev/null
-soxi -D /data/mpx/viker.wav
-```
-
 
 ### Hex to JSON
 | Computer               | CPU           | Redsea version | groups/sec    |
@@ -23,10 +17,20 @@ soxi -D /data/mpx/viker.wav
 | Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***25.6 k***  |
 | Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***257.9 k*** |
 
+### Command used
+
 ```bash
-# commands used
+# Note: Copy the seconds from 'time' output manually as <time-output>
+
+# mpx
+time ./build/redsea -f /data/mpx/viker.wav --output hex >/dev/null
+DURATION=`soxi -D /data/mpx/viker.wav`
+echo "$DURATION * 1187.5 / 104 / <time-output>" | bc
+
+# hex
 time ./build/redsea --input hex < /data/hex/d311_d318.spy > /dev/null`
-wc -l /data/hex/d311_d318.spy
+NUM_GROUPS=`wc -l /data/hex/d311_d318.spy`
+echo "$NUM_GROUPS / <time-output>" | bc
 ```
 
 ## Noise performance
