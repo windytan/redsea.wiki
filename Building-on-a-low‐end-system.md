@@ -2,7 +2,7 @@ Compiling and linking C++ code – also known as building – takes a lot of com
 
 ## Limit the number of build threads
 
-By default, the compilation is parallel. This isn't suitable for systems with low RAM. When compiling, the `-j1` option to limit the number of compiler processes:
+By default, the compilation is parallel. This isn't suitable for systems with low RAM. When compiling, use the `-j1` option to limit the number of compiler processes:
 
 ```bash
 meson compile -j1
