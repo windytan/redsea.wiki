@@ -1,6 +1,6 @@
 Redsea outputs UTF8-encoded [newline-delimited JSON](https://jsonlines.org/), which means every line is a valid JSON object containing one or several of the properties below.
 
-The line-per-group design has some limitations; for instance, multi-group data like radiotext is not displayed immediately unless `--show-partial` is specified.
+The line-per-group design has some limitations; for instance, multi-group data like radiotext is not displayed in real time unless `--show-partial` is specified.
 
 ## Meta
 
