@@ -1,21 +1,21 @@
 ## Decoding speed
-These results were obtained by running test recordings through redsea. The output is piped to /dev/null so that the terminal wouldn't bottleneck it. The data is read from an SSD.
+We ran test recordings through redsea and measured the throughput on different kinds of computers. The output was piped to /dev/null so that the terminal wouldn't bottleneck it.
 
-Radio stations transmit only 11.42 RDS1 groups per second. If redsea can be faster than this it can decode in real time. Ideally, it should be a lot faster to leave room for other processes.
+Radio stations transmit only 11.4 groups per second (for RDS1). If redsea can be faster than this it can decode in real time. Ideally, it should be a lot faster to leave room for other processes.
 
 ### MPX to JSON (RDS1, 171 kHz)
 
 | Computer               | CPU           | Redsea version | groups/sec |
 |:-----------------------|---------------|----------------|------------|
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***146***  |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***2564*** |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***146***  |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***2564*** |
 
 
 ### Hex to JSON
 | Computer               | CPU           | Redsea version | groups/sec    |
 |:-----------------------|---------------|----------------|---------------|
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT   | ***25.6 k***  |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT   | ***257.9 k*** |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***25.6 k***  |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***257.9 k*** |
 
 ### Command used
 
