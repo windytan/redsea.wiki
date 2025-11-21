@@ -23,7 +23,7 @@ Radio stations transmit only 11.4 groups per second (for RDS1). If redsea can be
 # Note: Copy the seconds from 'time' output manually as <time-output>
 
 # mpx
-time ./build/redsea -f /data/mpx/viker.wav --output hex >/dev/null
+time ./build/redsea -f /data/mpx/viker.wav --output json >/dev/null
 DURATION=`soxi -D /data/mpx/viker.wav`
 echo "$DURATION * 1187.5 / 104 / <time-output>" | bc
 
