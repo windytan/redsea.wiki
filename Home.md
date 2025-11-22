@@ -1,8 +1,6 @@
-**redsea** is an FM-RDS decoder for Linux / macOS that outputs newline-delimited JSON (ndjson).
+**redsea** is an FM-RDS* decoder for Linux / macOS that outputs newline-delimited JSON (ndjson).
 
-RDS is what enables your car radio to display the station name and the song playing.
-
-The idea of redsea is to be something of a logger or a converter. The main problem is: how to take data of real-time nature and meaningfully print it as self-sufficient log entries?
+The idea of redsea is to be something of a logger or a converter. The main problem we are solving is this: how to take data meant for real-time display and meaningfully print it as self-sufficient log entries instead?
 
 This wiki contains information that goes past the readme, namely:
 
@@ -20,3 +18,5 @@ And some discussion on Redsea internals:
 * [Time and timestamps](Time-and-timestamps)
 * [Some RadioText research](Some-RadioText-research)
 * [Error detection and correction](Error-detection-and-correction)
+
+*) RDS is what enables your car radio to display the station name and the song playing.
