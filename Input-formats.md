@@ -1,4 +1,4 @@
-Redsea can read RDS signals in many ways -
+Redsea can read RDS signals in many ways. Choose one of these options depending on your input -
 
 Via stdin:
 
@@ -25,7 +25,7 @@ MPX means a demodulated FM multiplex signal at baseband, with its RDS subcarrier
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx3.png)
 
-A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally. The rate can't be lower than 128,000 Hz though.
+A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed. Any other rate will be resampled internally; see [benchmarks](https://github.com/windytan/redsea/wiki/Benchmark-results) for how this affects performance. The rate can't be lower than 128,000 Hz though.
 
 ### Audio file input
 
