@@ -7,28 +7,28 @@ We ran test recordings through redsea and measured the throughput on different k
 
 171 kHz is redsea's "native" sample rate.
 
-| Computer               | CPU           | Redsea version | Throughput |
-|:-----------------------|---------------|----------------|------------|
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***146*** groups/s |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***2564*** groups/s |
+| Computer               | CPU           | Redsea version | Throughput | Real-time? |
+|:-----------------------|---------------|----------------|------------| ---------- |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***146*** groups/s | ✅ |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***2564*** groups/s | ✅ |
 
 ### MPX to JSON (RDS1, 192 kHz)
 
 Redsea needs to resample the signal first; this is slower.
 
-| Computer               | CPU           | Redsea version | Throughput |
-|:-----------------------|---------------|----------------|------------|
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***92*** groups/s |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***1606*** groups/s |
+| Computer               | CPU           | Redsea version | Throughput | Real-time? |
+|:-----------------------|---------------|----------------|------------| ---------- |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***92*** groups/s | ✅ |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***1606*** groups/s | ✅ |
 
 ### Hex to JSON
 
 Input is already in the hex format; this is very fast.
 
-| Computer               | CPU           | Redsea version | Throughput    |
-|:-----------------------|---------------|----------------|---------------|
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***25&nbsp;600*** groups/s  |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***257&nbsp;900*** groups/s |
+| Computer               | CPU           | Redsea version | Throughput    | Real-time? |
+|:-----------------------|---------------|----------------|---------------| ---------- |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***25&nbsp;600*** groups/s  | ✅ |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***257&nbsp;900*** groups/s | ✅ |
 
 ### Command used
 
