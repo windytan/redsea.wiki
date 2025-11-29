@@ -1,39 +1,39 @@
 ## Decoding speed
-We ran test recordings through redsea and measured the throughput (data flow per second) on different kinds of computers. The output was piped to /dev/null so that the terminal wouldn't bottleneck it.
+Radio stations transmit 11.4 RDS groups per second (for RDS1). Redsea must be faster than this to decode in real time. Ideally, it should be a lot faster to leave room for other processes and overhead.
 
-11.4 groups per second (for RDS1) is the real-time output of a radio station. If redsea can be faster than this it can decode in real time. Ideally, it should be a lot faster to leave room for other processes and overhead. We marked easily real-time capable situations with ✅ and those requiring extra care with a ⚠️.
+We ran test recordings through redsea as fast as possible and measured the throughput (data flow per second) on different kinds of computers. The output was piped to /dev/null so that the terminal wouldn't bottleneck it. We marked easily real-time capable situations with ✅ and those requiring extra care with a ⚠️.
 
-Redsea is single-threaded and so will only use up 1 CPU core.
+We didn't measure RDS2 performance yet, but you can estimate the RDS2 time budget by comparing the throughput to the number 45.6.
 
 ### MPX to JSON (RDS1, 171 kHz)
 
 171 kHz is redsea's "native" sample rate.
 
-| Computer               | CPU           | Redsea version | Throughput | Real-time? |
+| Computer               | CPU           | Redsea version | Throughput | Time budget |
 |:-----------------------|---------------|----------------|------------| ---------- |
-| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***26*** groups/s | ⚠️ |
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***146*** groups/s | ✅ |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***2564*** groups/s | ✅ |
+| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***26*** groups/s | ⚠️ Near limit |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***146*** groups/s | ✅ Real-time |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***2564*** groups/s | ✅ Real-time |
 
 ### MPX to JSON (RDS1, 192 kHz)
 
-If the sample rate is not 171k redsea needs to activate the resampler; this is slower.
+If the sample rate is not 171k redsea needs to activate the resampler; this is slower. The RasPi 1 might have trouble keeping up.
 
-| Computer               | CPU           | Redsea version | Throughput | Real-time? |
+| Computer               | CPU           | Redsea version | Throughput | Time budget |
 |:-----------------------|---------------|----------------|------------| ---------- |
-| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***17*** groups/s | ⚠️ |
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***92*** groups/s | ✅ |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***1606*** groups/s | ✅ |
+| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***17*** groups/s | ⚠️ Near limit |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***92*** groups/s | ✅ Real-time |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`) | ***1606*** groups/s | ✅ Real-time |
 
 ### Hex to JSON
 
 Decoding an input that is already in the hex format is very fast.
 
-| Computer               | CPU           | Redsea version | Throughput    | Real-time? |
+| Computer               | CPU           | Redsea version | Throughput    | Time budget |
 |:-----------------------|---------------|----------------|---------------| ---------- |
-| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***3241*** groups/s  | ✅ |
-| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***25&nbsp;600*** groups/s  | ✅ |
-| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***257&nbsp;900*** groups/s | ✅ |
+| Raspberry Pi 1 Model B | ARM11         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***3241*** groups/s  | ✅ Real-time |
+| Raspberry Pi 3B (SSD)  | ARMv7         | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***25&nbsp;600*** groups/s  | ✅ Real-time |
+| Macbook Pro 2021       | M1 Pro        | 1.3-SNAPSHOT<br/>(`2cf26a7`)  | ***257&nbsp;900*** groups/s | ✅ Real-time |
 
 ### Command used
 
