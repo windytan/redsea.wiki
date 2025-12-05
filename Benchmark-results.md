@@ -3,7 +3,7 @@ Radio stations transmit 11.4 RDS groups per second (for RDS1). Redsea must be fa
 
 We ran test recordings through redsea as fast as possible and measured the throughput (data flow per second) on different kinds of computers. The output was piped to /dev/null so that the terminal wouldn't bottleneck it. We marked easily real-time capable situations with ✅ and those requiring extra care with a ⚠️.
 
-We didn't measure RDS2 performance yet, but you can estimate the RDS2 time budget by comparing the throughput to the number 45.6.
+We didn't measure RDS2 performance yet, but you can estimate the RDS2 time budget by comparing the throughput to the number 45.6 instead of 11.4.
 
 ### MPX to JSON (RDS1, 171 kHz)
 
