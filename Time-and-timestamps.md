@@ -41,6 +41,6 @@ It refers to the center of the first biphase symbol:
 ![Position of the time offset](https://oona.windytan.com/blogfiles/time_offset.png)
 
 Some caveats:
-* If you're using the raw PCM input, make sure your radio program doesn't add any headers (WAV, ...) in the sample stream. These could shift the timestamps in an unpredictable way. For pipe input with headers use `-f -` instead.
+* If you're using the raw PCM input, make sure your radio program doesn't add any headers (WAV, ...) in the sample stream. These could shift the timestamps in an unpredictable way. If the pipe input has headers use `-f -` instead.
 * Even though the JSON library prints a great number of decimals, the granularity is ~7 kHz (±0.14 ms). The timestamps are *not* high-resolution enough for e.g. validating the symbol phase shift between RDS2 data-streams.
 * This is currently based on a 32-bit sample counter that overflows at around 8 hours (~25 000 seconds).
