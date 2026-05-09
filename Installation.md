@@ -6,17 +6,23 @@ To fetch and compile Redsea from source you will need git, the [liquid-dsp][liqu
 
 1. Clone the repository (unless you downloaded a release zip file, in which case git is not needed):
 
-        $ git clone https://github.com/windytan/redsea.git
-        $ cd redsea
+```bash
+git clone https://github.com/windytan/redsea.git
+cd redsea
+```
 
 2. Compile redsea:
 
-        $ meson setup build && cd build && meson compile -j1
+```bash
+meson setup build && cd build && meson compile -j1
+```
 
 It is also simple to later pull the latest updates and recompile:
 
-        $ git pull
-        $ cd build && meson compile -j1
+```bash
+git pull
+cd build && meson compile -j1
+```
 
 # Windows
 
@@ -34,33 +40,50 @@ MSYS2 can be used to compile redsea into native Windows binaries (via MinGW) tha
 
 3. Add the MinGW bin folder to the PATH variable:
 
-        $ export PATH=$PATH:/mingw64/bin
+```bash
+export PATH=$PATH:/mingw64/bin
+```
 
 4. Install the essential packages required to compile all the required components:
 
-        $ pacman -S --noconfirm autoconf automake git make mingw-w64-x86_64-gcc mingw-w64-x86_64-libiconv mingw-w64-x86_64-libsndfile mingw-w64-x86_64-meson mingw-w64-x86_64-nlohmann-json mingw-w64-x86_64-python3
+```bash
+pacman -S --noconfirm autoconf automake git make mingw-w64-x86_64-gcc mingw-w64-x86_64-libiconv \
+       mingw-w64-x86_64-libsndfile mingw-w64-x86_64-meson mingw-w64-x86_64-nlohmann-json \
+       mingw-w64-x86_64-python3
+```
 
-5. Clone [liquid-dsp][liquid-dsp] from Github:
+5. Clone [liquid-dsp][liquid-dsp] 1.7.0 from Github:
 
-        $ git clone https://github.com/jgaeddert/liquid-dsp.git
-        $ cd liquid-dsp
+```bash
+git clone https://github.com/jgaeddert/liquid-dsp.git
+cd liquid-dsp
+git checkout v1.7.0
+```
         
 6. Compile & install liquid-dsp (disable glibc specific checks and headers):
 
-        $ perl -i -p -e 's/(AC_CHECK_LIB\(\[c\].+| sys\/resource.h)//g' configure.ac
-        $ ./bootstrap.sh && ./configure --prefix=/mingw64 && make
-        $ make install
+```bash
+perl -i -p -e 's/(AC_CHECK_LIB\(\[c\].+| sys\/resource.h)//g' configure.ac
+./bootstrap.sh && ./configure --prefix=/mingw64 && make
+make install
+```
 
 7. Clone redsea:
 
-        $ cd ..
-        $ git clone https://github.com/windytan/redsea.git
-        $ cd redsea
+```bash
+cd ..
+git clone https://github.com/windytan/redsea.git
+cd redsea
+```
 
 8. Compile redsea:
 
-        $ meson setup build && cd build && meson compile && cd ..
-        $ mkdir -p distrib && cp build/redsea.exe distrib/ && ldd build/redsea.exe | grep -iv windows | grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | xargs -I{} cp {} distrib/
+```bash
+meson setup build && cd build && meson compile && cd ..
+mkdir -p distrib && cp build/redsea.exe distrib/ && ldd build/redsea.exe | grep -iv windows | \
+      grep -iv system32 | grep -v :$ | cut -f2 -d\> | cut -f1 -d\( | awk '{$1=$1};1' | \
+      xargs -I{} cp {} distrib/
+```
         
 The distrib folder will contain the redsea executable and all its related dependencies. 
 
@@ -76,51 +99,69 @@ Redsea can be built from source using [Cygwin][cygwin]. Note that these instruct
 
 3. Launch the Cygwin Terminal and install apt-cyg (you can skip this if you've already installed it previously):
 
-        $ wget -O apt-cyg https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg
-        $ install apt-cyg /bin
+```bash
+wget -O apt-cyg https://raw.githubusercontent.com/transcode-open/apt-cyg/master/apt-cyg
+install apt-cyg /bin
+```
 
 4. Install the packages required to compile [liquid-dsp][liquid-dsp] and redsea:
 
-        $ apt-cyg install make meson gcc-core gcc-g++ patch bzip2 perl tar xz git autoconf libsndfile-devel automake libiconv-devel git
+```bash
+apt-cyg install make meson gcc-core gcc-g++ patch bzip2 perl tar xz git autoconf libsndfile-devel automake libiconv-devel git
+```
 
 5. Clone [liquid-dsp][liquid-dsp] from Github:
 
-        $ git clone https://github.com/jgaeddert/liquid-dsp.git
-        $ cd liquid-dsp
+```bash
+git clone https://github.com/jgaeddert/liquid-dsp.git
+cd liquid-dsp
+```
 
 6. Build and install [liquid-dsp][liquid-dsp]:
 
-        $ ./bootstrap.sh
-        $ ./configure --prefix=/usr
-        $ make
-        $ make install
+```bash
+./bootstrap.sh
+./configure --prefix=/usr
+make
+make install
+```
 
 7. Repair the header file for liquid-dsp because Cygwin does not allow underscore variables that start with an uppercase when compiling with gcc:
 
-        $ perl -i -p -e 's/(?<=\s)(_[A-Z])(?=[,\)])/\L\1__/g' /usr/include/liquid/liquid.h
+```bash
+perl -i -p -e 's/(?<=\s)(_[A-Z])(?=[,\)])/\L\1__/g' /usr/include/liquid/liquid.h
+```
 
 8. Clone redsea:
 
-        $ cd ..
-        $ git clone https://github.com/windytan/redsea.git
-        $ cd redsea
+```bash
+cd ..
+git clone https://github.com/windytan/redsea.git
+cd redsea
+```
 
 9. Compile redsea:
 
-        $ meson setup build && cd build && meson compile
+```bash
+meson setup build && cd build && meson compile
+```
 
 It is also simple to later pull the latest updates and recompile:
 
-        $ git pull
-        $ cd build && meson compile
+```bash
+git pull
+cd build && meson compile
+```
 
 As an additional side-note, to enable decoding from an RTL-SDR device, you can compile the [rtl-sdr][rtl-sdr] utilities (ie. rtl_fm) in Cygwin using the following steps:
 
-        $ apt-cyg install libusb1.0-devel libtool
-        $ git clone git://git.osmocom.org/rtl-sdr.git
-        $ cd rtl-sdr
-        $ autoreconf -i && ./configure --prefix=/usr && make
-        $ make install
+```bash
+apt-cyg install libusb1.0-devel libtool
+git clone git://git.osmocom.org/rtl-sdr.git
+cd rtl-sdr
+autoreconf -i && ./configure --prefix=/usr && make
+make install
+```
 
 Ensure the RTL-SDR device has the WinUSB driver loaded via [Zadig][zadig] (as is usually required for most RTL-SDR utilities on Windows).
 
