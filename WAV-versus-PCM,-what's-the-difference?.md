@@ -1,0 +1,50 @@
+WAV and raw PCM are two common formats to provide redsea with MPX input. These are easy to confuse which is why this document exists.
+
+As a summary:
+
+| | Raw PCM  | WAV |
+| ------------- | ------------- | ------------- |
+| redsea usage  | `redsea -i mpx -r <rate>` | `redsea -f file.wav` |
+| Headers? | no  | yes |
+| Sample format | mono s16le | any format (automatic) |
+| If you use the wrong parameter | redsea won't start | results will be noisy |
+
+## Raw PCM
+
+Raw PCM (option `-i mpx`) means a stream of samples without any other information. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
+
+```bash
+redsea -i mpx -r 200k < input.pcm
+```
+
+This format is often used for streaming samples live from a receiver program.
+
+Redsea will accept anything as raw PCM. It's not easy for redsea to detect that the input is, by accident, not really PCM. Because PCM can freely contain any values, it's possible (although highly unlikely) that a true signal sometimes masquerades as the header of some other format. This is why we are not doing many checks to the PCM bytes themselves; although we try to print a helpful warning if WAV headers are seen.
+
+## WAV
+
+A WAV file begins with a header, which is a short snippet of information containing the sample format, samplerate, number of channels, etc. It is followed by the raw samples. They can be in any format, but often this is PCM inside the WAV. That's why a WAV file may look a bit like PCM to many programs, including redsea.
+
+If a WAV file is fed to redsea but `-i mpx` is used, redsea thinks it's reading raw PCM. It will read the header and think, hey these are just normal PCM samples. But this will corrupt the beginning of the result stream. It may even corrupt the entire result, depending on things like byte order or header length.
+
+The correct way to read a WAV file is:
+
+```bash
+redsea -f input.wav
+```
+
+Or, if you need to feed it via stdin:
+
+```bash
+redsea -f - < input.wav
+```
+
+You can check yourself whether a file has a WAV (RIFF) header, by using `xxd file.wav | head -n 1`:
+
+```
+xxd file.wav|head -n 1
+
+00000000: 5249 4646 2400 0f00 5741 5645 666d 7420  RIFF$...WAVEfmt 
+```
+
+If you accidentally feed redsea some PCM data by using `-f`, this will easily get detected as a mistake and redsea won't start.
