@@ -2,18 +2,18 @@ Redsea can read RDS signals in many ways. Choose one of these options depending 
 
 Via stdin:
 
-* `--input mpx`: raw PCM FM multiplex (default)
+* `--input mpx`: raw PCM FM multiplex (default) - note that this is only for raw PCM; see `-f` for WAV
 * `--input hex`: RDS Spy hex format
 * `--input bits`: ASCII bits
 * `--input tef`: TEF6686 serial data
 
-Or from a file:
+Or from an audio file:
 
-* `-f <file>`: MPX from any audio file supported by libsndfile
+* `-f <file>`: MPX from any audio file supported by libsndfile (e.g. WAV)
 
 ## Raw PCM FM multiplex (MPX)
 
-FM multiplex as [raw PCM](https://en.wikipedia.org/wiki/Raw_audio_format) is the default input format if no command-line option is given. It gets read via stdin.
+FM multiplex as [raw PCM](https://en.wikipedia.org/wiki/Raw_audio_format) is the default input format if no command-line option is given. It's handy for streaming samples from another program. It gets read via stdin.
 
 * format: PCM (no headers)
 * encoding: signed 16-bit little-endian
@@ -21,7 +21,7 @@ FM multiplex as [raw PCM](https://en.wikipedia.org/wiki/Raw_audio_format) is the
 
 You should at least set the sample rate with `-r <rate_hz>`.
 
-MPX means a demodulated FM multiplex signal at baseband, with its RDS subcarrier at 56 kHz. You can get an MPX signal by demodulating a radio station in "NFM mode", without stereo decoding and de-emphasis. It looks like this:
+MPX means a demodulated FM multiplex signal at baseband, with its RDS subcarrier at 57 kHz. You can get an MPX signal by demodulating a radio station in "NFM mode", without stereo decoding and de-emphasis. It looks like this:
 
 ![MPX spectrum](http://oona.windytan.com/blogfiles/mpx3.png)
 
@@ -31,7 +31,7 @@ A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed.
 
 MPX can also be read from a [WAV](https://en.wikipedia.org/wiki/WAV) file (or FLAC, any other format supported by libsndfile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
 
-Note that even though a WAV file can contain PCM samples (and may accidentally work via stdin) it is a different format and contains a header.
+Note that even though a WAV file can contain PCM samples (and may accidentally work via stdin) it is a different format and contains a header. Mixing these up can lead to noisy results.
 
 ### Multi-channel input
 
