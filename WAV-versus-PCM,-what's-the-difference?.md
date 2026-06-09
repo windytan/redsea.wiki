@@ -19,7 +19,7 @@ redsea -i mpx -r 200k < input.pcm
 
 This format is often used for streaming samples live from a receiver program.
 
-Redsea will accept anything as raw PCM. It's not easy for redsea to detect that the input is, by accident, not really PCM. Because PCM can freely contain any values, it's possible (although highly unlikely) that a true signal sometimes masquerades as the header of some other format. This is why we are not doing many checks to the PCM bytes themselves; although we try to print a helpful warning if WAV headers are seen.
+Redsea will accept anything as raw PCM. It's not easy for redsea to detect that the input is, by accident, not really PCM. Because PCM can freely contain any values, it's possible (although highly unlikely) that a true signal sometimes masquerades as the header of some other format. This is why we are not doing many checks to the PCM bytes themselves; although we try to print a helpful warning if WAV headers are seen, starting from v1.3.0.
 
 ## WAV
 
