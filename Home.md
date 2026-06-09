@@ -18,5 +18,6 @@ And some discussion on Redsea internals:
 * [Time and timestamps](Time-and-timestamps)
 * [Some RadioText research](Some-RadioText-research)
 * [Error detection and correction](Error-detection-and-correction)
+* [WAV versus PCM, what's the difference?](WAV-versus-PCM,-what's-the-difference%3F)
 
 *) RDS is what enables your car radio to display the station name and the song playing.
