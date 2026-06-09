@@ -1,4 +1,4 @@
-If no options are given redsea will default to decoding MPX from the standard input using the default sample rate. The expected input format is raw PCM (See [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
+If no options are given redsea will default to decoding MPX from the standard input using the default sample rate. The expected input format is raw PCM (See [input formats](https://github.com/windytan/redsea/wiki/Input-formats)).
 
 Some of these options may be given multiple times and the last one will stay in effect (unless otherwise stated below).
 
