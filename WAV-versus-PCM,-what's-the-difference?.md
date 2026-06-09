@@ -11,7 +11,7 @@ As a summary:
 
 ## Raw PCM
 
-Raw PCM (option `-i mpx`) means a stream of samples without any other information. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
+Raw PCM ([Wikipedia](https://en.wikipedia.org/wiki/Raw_audio_format)) is specified using option `-i mpx`. It means a stream of samples without any other information. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
 
 ```bash
 redsea -i mpx -r 200k < input.pcm
@@ -23,7 +23,7 @@ Redsea will accept anything as raw PCM. It's not easy for redsea to detect that 
 
 ## WAV
 
-A WAV file begins with a header, which is a short snippet of information containing the sample format, samplerate, number of channels, etc. It is followed by the raw samples. They can be in any format, but often this is PCM inside the WAV. That's why a WAV file may look a bit like PCM to many programs, including redsea.
+A WAV file ([Wikipedia](https://en.wikipedia.org/wiki/WAV)) begins with a header, which is a short snippet of information containing the sample format, samplerate, number of channels, etc. It is followed by the raw samples. They can be in any format (even MP3), but often this is PCM inside the WAV. That's why a WAV file may look a bit like PCM to many programs, including redsea.
 
 If a WAV file is fed to redsea but `-i mpx` is used, redsea thinks it's reading raw PCM. It will read the header and think, hey these are just normal PCM samples. But this will corrupt the beginning of the result stream. It may even corrupt the entire result, depending on things like byte order or header length.
 
