@@ -11,7 +11,7 @@ As a summary:
 
 ## Raw PCM
 
-Raw PCM ([Wikipedia](https://en.wikipedia.org/wiki/Raw_audio_format)) is specified using option `-i mpx`. It means a stream of samples without any other information. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
+Raw PCM ([Wikipedia](https://en.wikipedia.org/wiki/Raw_audio_format)) is specified using option `-i mpx`. It means a stream of samples without any header. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
 
 ```bash
 redsea -i mpx -r 200k < input.pcm
