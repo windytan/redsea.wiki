@@ -48,3 +48,7 @@ xxd file.wav|head -n 1
 ```
 
 If you accidentally feed redsea some PCM data by using `-f`, this will easily get detected as a mistake and redsea won't start.
+
+## Other formats
+
+Using the `-f` option, it's possible to provide MPX waveforms in many different formats, like AU or FLAC (for very efficient compression).
