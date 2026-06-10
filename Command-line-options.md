@@ -1,6 +1,6 @@
-If no options are given redsea will default to decoding MPX from the standard input using the default sample rate. The expected input format is raw PCM (See [input formats](https://github.com/windytan/redsea/wiki/Input-formats)).
-
 Some of these options may be given multiple times and the last one will stay in effect (unless otherwise stated below).
+
+At least the `-i` (input type) option should be given.
 
 # Input options
 If no options are given, redsea expected an FM multiplex signal via stdin as [raw](https://en.wikipedia.org/wiki/Raw_audio_format) 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
@@ -9,7 +9,7 @@ If no options are given, redsea expected an FM multiplex signal via stdin as [ra
 |----------|----------------|-----------|-------------|
 | `-c`       | `--channels`     | number    | Number of channels if the input is raw PCM; 1 by default. Channels are interleaved streams of samples that are demodulated independently. |
 | `-f`       | `--file`         | file name | Use an audio file (WAV etc.) as MPX input, instead of raw PCM from stdin. All formats readable by libsndfile should work. The input format, number of channels, and samplerate are detected from the header automatically.<br/><br/>You can read a file from stdin by using `-f -`.<br/><br/>This option can't be used with `--input`.|
-| `-i`       | `--input`        | {bits, hex, mpx, tef} | Format of the stdin input (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info):<br>• `bits`: ASCII binary format (0100010110101...). These should be the raw bits after delta decoding.<br>• `hex`: RDS Spy compatible hex input (timestamps are ignored).<br>• `mpx`: FM broadcast multiplex signal as raw PCM (default).<br>• `tef`: Serial data from the TEF6686 tuner.<br/><br/>This option can't be used with `--file`. To read a WAV from stdin, use `--file -`. |
+| `-i`       | `--input`        | {bits, hex, mpx, tef} | Format of the stdin input (see [Input formats](https://github.com/windytan/redsea/wiki/Input-formats) for more info):<br>• `bits`: ASCII binary format (0100010110101...). These should be the raw bits after delta decoding.<br>• `hex`: RDS Spy compatible hex input (timestamps are ignored).<br>• `mpx`: FM broadcast multiplex signal as raw PCM.<br>• `tef`: Serial data from the TEF6686 tuner.<br/><br/>This option can't be used with `--file`. To read a WAV from stdin, use `--file -`. |
 | `-r`       | `--samplerate`   | number    | Set stdin sample frequency in Hz. The input will be resampled if this differs from 171000 Hz (uses more CPU; see [benchmark results](https://github.com/windytan/redsea/wiki/Benchmark-results)). |
 
 # Output options
