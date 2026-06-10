@@ -3,7 +3,7 @@ Some of these options may be given multiple times and the last one will stay in 
 At least the `-i` (input type) option should be given.
 
 # Input options
-If no options are given, redsea expected an FM multiplex signal via stdin as [raw](https://en.wikipedia.org/wiki/Raw_audio_format) 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats).
+If no options are given, redsea expected an FM multiplex signal via stdin as [raw](https://en.wikipedia.org/wiki/Raw_audio_format) 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats). (This default functionality is deprecated and will be removed in a future release.)
 
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
