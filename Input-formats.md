@@ -9,7 +9,7 @@ Via stdin:
 
 Or from an audio file:
 
-* `-f <file>`: MPX from any audio file supported by libsndfile (e.g. WAV)
+* `-f <file>`: MPX from any audio file [supported by libsndfile](https://libsndfile.github.io/libsndfile/formats.html) (e.g. WAV)
 
 ## Raw PCM FM multiplex (MPX)
 
