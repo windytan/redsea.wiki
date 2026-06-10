@@ -1,4 +1,4 @@
-WAV and raw PCM are two common formats to provide redsea with MPX input. These are easy to confuse which is why this document exists.
+By default, with no options, redsea assumes you are giving raw PCM samples via stdin. This is equivalent to saying `redsea -i mpx`. This may cause a common confusion with similar WAV files.
 
 As a summary:
 
@@ -7,7 +7,7 @@ As a summary:
 | redsea usage  | `redsea -i mpx -r <rate>` | `redsea -f file.wav` |
 | Headers? | no  | yes |
 | Sample format | mono s16le | any format (automatic) |
-| If you use the wrong parameter | redsea won't start | results will be noisy |
+| If you use the wrong parameter | redsea won't start | warning; results will be noisy |
 
 ## Raw PCM
 
