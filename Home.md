@@ -2,7 +2,9 @@
 
 The idea of redsea is to be something of a logger or a converter. The main problem we are solving is this: how to take data meant for real-time display and meaningfully print it as self-sufficient log entries instead?
 
-This wiki contains information that goes past the readme. It's highly recommended to read through this wiki to understand how redsea works.
+This wiki contains information that goes past the readme.
+
+It's highly recommended to read through this wiki to understand how redsea works.
 
 * [Installation](Installation)
 * [Building on a low-end system](Building-on-a-low‐end-system)
