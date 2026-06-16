@@ -51,4 +51,4 @@ If you accidentally feed redsea some PCM data by using `-f`, this will easily ge
 
 ## Other formats
 
-Using the `-f` option, it's possible to provide MPX waveforms in many different formats, like AU or FLAC (for very efficient compression). See [formats.html](https://libsndfile.github.io/libsndfile/formats.html) in the libsndfile project.
+Using the `-f` option, it's possible to provide MPX waveforms in many different formats, like AU or FLAC (for very efficient compression). Some of these may also contain PCM, so similar problems are possible. See [formats.html](https://libsndfile.github.io/libsndfile/formats.html) in the libsndfile project.
