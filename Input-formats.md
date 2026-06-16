@@ -31,7 +31,7 @@ A sample rate of 171,000 Hz works fastest, as a neat multiple of the data speed.
 
 MPX can also be read from a [WAV](https://en.wikipedia.org/wiki/WAV) file (or FLAC, any other format supported by libsndfile) using `-f filename.wav`. In this case, sample rate and the number of channels are detected automatically from the header.
 
-Note that even though a WAV file can contain PCM samples (and may accidentally work via stdin) it is a different format and contains a header. Mixing these up can lead to noisy results.
+Note that even though a WAV file can contain PCM samples (and may accidentally work via stdin) it is a different format and contains a header. Mixing these up can lead to noisy results. ([WAV versus PCM, what's the difference?](https://github.com/windytan/redsea/wiki/WAV-versus-PCM,-what's-the-difference%3F))
 
 ### Multi-channel input
 
