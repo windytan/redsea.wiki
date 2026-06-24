@@ -25,7 +25,7 @@ Redsea will accept anything as raw PCM. It's not easy for redsea to detect that 
 
 A WAV file ([Wikipedia](https://en.wikipedia.org/wiki/WAV)) begins with a header, which is a short snippet of information containing the sample format, samplerate, number of channels, etc. It is followed by the raw samples. They can be in any format (even MP3), but often this is PCM inside the WAV. That's why a WAV file may look a bit like PCM to many programs, including redsea.
 
-If a WAV (or AIFF, AU, ...) file is fed to redsea but `-i mpx` is used, redsea thinks it's reading raw PCM. It will read the header and think, hey these are just normal PCM samples. But they are not, and they will give a big spurious energy spike to the ADC. The samplerate information will be ignored. Encoding information and byte order will be ignored. This all probably leads to a corrupted signal.
+If a WAV (or AIFF, AU, ...) file is fed to redsea but `-i mpx` is used, redsea thinks it's reading raw PCM. It will read the header and think, hey these are just normal PCM samples. But they are not, and they will give a big spurious energy spike to the AGC and timing synchronizer. The samplerate information will be ignored. Encoding information and byte order will be ignored. This all probably leads to a corrupted signal.
 
 The correct way to read a WAV file is:
 
