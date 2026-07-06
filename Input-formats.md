@@ -1,8 +1,8 @@
-Redsea can read RDS signals in many ways. Choose one of these options depending on your input -
+Redsea can read RDS signals in many ways. Choose one of these options depending on your input. `-i mpx` is the default, although this default functionality will be removed in a future release.
 
 Via stdin:
 
-* `--input mpx`: raw PCM FM multiplex (default) - note that this is only for raw PCM; see `-f` for WAV
+* `--input mpx`: raw PCM FM multiplex - note that this is only for raw PCM; see `-f` for WAV
 * `--input hex`: RDS Spy hex format
 * `--input bits`: ASCII bits
 * `--input tef`: TEF6686 serial data
