@@ -9,6 +9,8 @@ As a summary:
 | Sample format | mono s16le | any format (automatic) |
 | If you use the wrong parameter | redsea won't start | warning; results will be noisy |
 
+This default functionality may be removed in a future release.
+
 ## Raw PCM
 
 Raw PCM ([Wikipedia](https://en.wikipedia.org/wiki/Raw_audio_format)) is specified using option `-i mpx`. It means a stream of samples without any header. In redsea's case, it's assumed to be a stream of real-valued (not IQ) 16-bit signed integers. Because raw PCM does not have any headers, you need to provide the sample rate as a command-line parameter:
