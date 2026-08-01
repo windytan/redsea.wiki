@@ -18,7 +18,7 @@ And some discussion on Redsea internals:
 * [Benchmark results](Benchmark-results)
 * [RDS clock recovery from pilot tone?](RDS-clock-recovery-from-pilot-tone%3F)
 * [Time and timestamps](Time-and-timestamps)
-* [Some RadioText research](Some-RadioText-research)
+* [Some RadioText research](Some-RadioText-research#the-string-length-problem)
 * [Error detection and correction](Error-detection-and-correction)
 * [WAV versus PCM, what's the difference?](WAV-versus-PCM,-what's-the-difference%3F)
 
