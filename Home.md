@@ -6,19 +6,23 @@ This wiki contains information that goes past the readme.
 
 It's highly recommended to read through this wiki to understand how redsea works.
 
+## Essentials
 * [Installation](Installation)
-* [Building on a low-end system](Building-on-a-low‐end-system)
 * [Command line options](Command-line-options)
 * [Input formats](Input-formats)
+
+## Advanced guides
 * [Supported RDS features](Supported-RDS-features) (and JSON format description)
 * [Use cases](Use-cases)
+* [Building on a low-end system](Building-on-a-low‐end-system)
 
-And some discussion on Redsea internals:
+## Redsea internals
 
+* [Design choices](Design-choices)
 * [Benchmark results](Benchmark-results)
 * [RDS clock recovery from pilot tone?](RDS-clock-recovery-from-pilot-tone%3F)
 * [Time and timestamps](Time-and-timestamps)
-* [Some RadioText research](Some-RadioText-research#the-string-length-problem)
+* [Some RadioText research](Some-RadioText-research)
 * [Error detection and correction](Error-detection-and-correction)
 * [WAV versus PCM, what's the difference?](WAV-versus-PCM,-what's-the-difference%3F)
 
