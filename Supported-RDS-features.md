@@ -22,7 +22,7 @@ These fields are locally generated descriptions of the group or stream.
 | `callsign`           | string        | (USA/RBDS only) The station's call sign letters, back-calculated from the PI code. |
 | `callsign_uncertain` | string        | (USA/RBDS only) Call sign letters that may be incorrect due to incompatibility with RDS-TMC (all stations with a PI code where the first nybble is a 1). |
 | `group`              | string        | Group type for this group. |
-| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group. If a spurious error corrupts the PI code a cached version will be used. Use `--show-raw` to see the original data. |
+| `pi`                 | string        | The station's 16-bit Program Identification code as a hexadecimal number (`0xABCD`). This is often, but not always, the Block 1 or Block 3 of the group.<br/><br/>This field is not always the same as the group's block 1; it's filtered against spurious errors. Use `--show-raw` to see the original data. |
 | `prog_type`          | string        | Type of programming running at the moment on this station. |
 | `tp`                 | boolean       | Traffic Program flag - true if this station broadcasts traffic announcements. |
 
