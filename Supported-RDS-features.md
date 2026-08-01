@@ -37,7 +37,7 @@ These fields are locally generated descriptions of the group or stream.
 | `is_music`           | boolean       | Music/speech flag; true if music is currently playing. |
 | `partial_alt_frequencies` | array of integers | When `--show-partial` is specified, the currently accumulated list of alternative frequencies is printed whenever more AFs are received. |
 | `partial_ps`         | string        | When `--show-partial` is specified, the value of the internal Program Service name variable is printed for every 0A group. |
-| `ps`                 | string        | Program Service name; an 8-character identifier for this station. |
+| `ps`                 | string        | Program Service name; an 8-character identifier for this station.<br/><br/>Only show when deemed "fully received"; see [design choices](Design-choices). |
 | `ta`                 | boolean       | Traffic Announcement flag. If this and `tp` are both true, a traffic announcement is currently being broadcast on this program. If only `ta` is true, this program specifies a traffic information frequency via EON. | 
 
 ## Group 1A, 1B
@@ -54,7 +54,7 @@ These fields are locally generated descriptions of the group or stream.
 
 | Name               | Type          | Description  |
 |:------------------ |:------------- |:----- |
-| `radiotext`          | string        | A RadioText message of up to 64 characters. Trailing whitespaces are trimmed. |
+| `radiotext`          | string        | A RadioText message of up to 64 characters. Trailing whitespaces are trimmed.<br/><br/>Only show when deemed "fully received"; see [design choices](Design-choices). |
 | `enhanced_radiotext` | string        | A RadioText-like text channel with UTF-8 support. Trailing whitespaces are trimmed. |
 | `partial_radiotext`  | string        | When `--show-partial` is specified, the value of the internal RadioText variable is printed for every 2A group. |
 
