@@ -24,6 +24,7 @@ It's highly recommended to read through this wiki to understand how redsea works
 * [Time and timestamps](Time-and-timestamps)
 * [Some RadioText research](Some-RadioText-research)
 * [Error detection and correction](Error-detection-and-correction)
+* [Signal metrics](Signal-metrics)
 * [WAV versus PCM, what's the difference?](WAV-versus-PCM,-what's-the-difference%3F)
 
 *) RDS is what enables your car radio to display the station name and the song playing.
