@@ -1,12 +1,12 @@
 There are multiple ways to give input to Redsea:
 
-* `rtl_fm [...] | redsea -i mpx -r 171k` reads raw 171 kHz PCM from a pipe
-* `redsea -i mpx -r 171k < input_file.pcm` reads raw 171 kHz PCM from a file
-* `redsea -f input_file.flac` reads MPX from a containerized audio file
-* `redsea -i hex < input_file.rds` reads RDS Spy style hex data
+* Raw 171 kHz PCM from a pipe: `rtl_fm [...] | redsea -i mpx -r 171k`
+* Raw 171 kHz PCM from a file: `redsea -i mpx -r 171k < input_file.pcm`
+* MPX from a containerized audio file: `redsea -f input_file.flac`
+* RDS Spy style hex data: `redsea -i hex < input_file.rds`
 
 # Input options
-If no options are given, redsea expected an FM multiplex signal via stdin as [raw](https://en.wikipedia.org/wiki/Raw_audio_format) 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats). (This default functionality is deprecated and will be removed in a future release.)
+If no options are given, redsea expects an FM multiplex signal via stdin as [raw](https://en.wikipedia.org/wiki/Raw_audio_format) 16-bit signed-integer PCM; see [input formats](https://github.com/windytan/redsea/wiki/Input-formats). (This default functionality is deprecated and will be removed in a future release.)
 
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
@@ -19,7 +19,7 @@ If no options are given, redsea expected an FM multiplex signal via stdin as [ra
 | short    |      long      |  argument | description |
 |----------|----------------|-----------|-------------|
 | `-e`       | `--feed-through` |           | Echo the input signal to stdout and print decoded groups to stderr. |
-| `-E`       | `--bler`         |           | Display the average block error rate, or the percentage of blocks that had errors before error correction. Averaged over the last 12 groups. For hex input, this is the percentage of missing blocks. |
+| `-E`       | `--metrics`      |           | Display [signal metrics](https://github.com/windytan/redsea/wiki/Signal-metrics) (EVM and BLER). |
 | `-o`       | `--output`       | {hex, json} | Output format:<br/>• `hex`: RDS Spy compatible hex format.<br/>• `json`: Newline-delimited JSON (default). |
 | `-p`       | `--show-partial` |           | Print multi-group data such as PS names, RadioText, and alternative frequencies as soon as it arrives, even if not fully received. Useful for real-time displays or noisy conditions. Data is in partial_{ps,radiotext,alt_kilohertz} |
 | `-R`       | `--show-raw`     |           | Show raw group data as hex in the JSON stream. |
