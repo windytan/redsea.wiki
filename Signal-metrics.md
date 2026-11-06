@@ -2,7 +2,7 @@ The `--metrics` option enables a couple of signal quality measurements that will
 
 ## EVM
 
-EVM (error vector magnitude) is a sensitive channel quality metric. Given as a percentage, it essentially measures noise and interference level on the channel; lower is better.
+EVM (error vector magnitude) is a sensitive channel quality metric. Given as a percentage, it essentially measures how well the 'ones' and 'zeros' can be told apart, and depends on noise and interference level on the channel. Lower is better.
 
 Typically, EVM values below 50 % should give you a clean reception. Locally generated "perfect" signals may go down to 1–3 %.
 
