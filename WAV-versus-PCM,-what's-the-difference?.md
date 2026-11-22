@@ -1,3 +1,5 @@
+Redsea can take in MPX in two different formats: 1) raw PCM and 2) audio file (e.g. WAV).
+
 By default, with no options, redsea assumes you are giving raw PCM samples via stdin. This is equivalent to saying `redsea -i mpx`. This may cause a common confusion with similar WAV files.
 
 (In a future release, the default input format will be removed.)
